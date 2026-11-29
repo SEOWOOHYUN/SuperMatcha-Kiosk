@@ -84,7 +84,16 @@ add('ST-PHONE-NETWORK','동의·적립 후 요청 URL/본문에 테스트 전화
   assert.ok(requests.every(r=>!r.includes('01000000000')&&!r.includes('010-0000-0000')));
   return {observedRequests:requests.length,phoneInRequests:false};
 },'NEW-05');
-assert.equal(specs.length,69);
+add('ST-EAT-IN','먹고가기 선택이 장바구니·결제·완료에 유지',async p=>{
+ await act(p,'start','[data-type="먹고 가기"]');await act(p,'menu','[data-id="M01"]');await act(p,'add');await act(p,'cart');
+ assert.ok((await text(p)).includes('먹고 가기'));await act(p,'checkout');await act(p,'skip-rewards');assert.ok((await text(p)).includes('먹고 가기'));
+ await act(p,'pay','[data-method="card"]');await paid(p);assert.ok((await text(p)).includes('먹고 가기'));
+});
+add('ST-EASY-FAIL-RETRY','간편결제 실패 후 저장 없음, 스캔 재시도에서 1회 주문 발급',async p=>{
+ await payment(p);await p.locator('#fail-payment').check();await act(p,'pay','[data-method="easy"]');await act(p,'provider','[data-provider="toss"]');await act(p,'scan-pay');
+ await p.getByText('결제가 완료되지 않았습니다.',{exact:false}).waitFor();assert.equal(await storage(p),null);await act(p,'scan-pay');await paid(p);
+});
+assert.equal(specs.length,71);
 
 export async function run(result){
  mkdirSync('output/playwright',{recursive:true});
