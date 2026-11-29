@@ -50,7 +50,42 @@ add('ST-PENDING-RESET','결제 진행 중 home 비활성 및 181초 경과에도
 add('ST-OFFLINE','외부 이미지·폰트 차단 상태 메뉴/옵션/가상주문 가능',async p=>{await cart(p);await p.locator('#kiosk .image-fallback').first().waitFor();await act(p,'checkout');await act(p,'skip-rewards');await act(p,'pay','[data-method="card"]');await paid(p);},'BUG-004');
 add('ST-FILE','index.html 직접 실행 안내 표시',async p=>{await p.goto(pathToFileURL(resolve('index.html')).href);assert.ok((await text(p)).includes('실행 방법 안내'));},'BUG-005');
 add('ST-PRIVACY','결제 후 저장소에 번호/적립만, 결제 민감정보 없음',async p=>{await payment(p);await act(p,'pay','[data-method="card"]');await paid(p);assert.deepEqual(Object.keys(await storage(p)).sort(),['lastOrderNo','rewards']);},'NEW-06');
-assert.equal(specs.length,63);
+
+// Handoff verification only: application source and frozen HTML remain unchanged.
+for (const method of ['card','easy']) add(`ST-RETURN-10S-${method}`, '완료 후 9초에는 주문번호 유지, 10초±1초에 초기화; 적립/번호는 보존', async p => {
+  await rewards(p); await enroll(p); await act(p,'next-payment');
+  await act(p,'pay',`[data-method="${method}"]`);
+  if(method==='easy'){await act(p,'provider','[data-provider="kakao"]');await act(p,'scan-pay');}
+  await paid(p);
+  const started=performance.now(), before=await storage(p);
+  await p.waitForTimeout(9000);
+  assert.ok(await p.locator('.order-number').isVisible());
+  await p.locator('[data-action="start"]').first().waitFor({timeout:2200});
+  const elapsed=performance.now()-started;
+  assert.ok(elapsed>=9000 && elapsed<=11000, `Observed ${elapsed}ms`);
+  assert.deepEqual(await storage(p),before);
+  await menu(p);assert.ok(await p.locator('[data-action="cart"]').isDisabled());
+  await act(p,'menu','[data-id="M01"]');await act(p,'add');await act(p,'cart');await act(p,'checkout');
+  assert.equal(await p.locator('#phone').inputValue(),'');assert.ok(!await p.locator('#consent').isChecked());
+  return {elapsedMs:Math.round(elapsed),timer:'real browser clock',storagePreserved:true,sessionCleared:true};
+});
+add('ST-RETURN-MANUAL','완료 확인 버튼 즉시 첫 화면 복귀',async p=>{await payment(p);await act(p,'pay','[data-method="card"]');await paid(p);await act(p,'finish');assert.equal(await p.locator('[data-action="start"]').count(),2);});
+add('ST-ARTIFACT','고정 제출 HTML에서 주문 완료 가능',async p=>{await p.goto(new URL('qa/artifacts/kiosk-1f6f404.html',p.url()).href);await payment(p);await act(p,'pay','[data-method="card"]');await paid(p);});
+add('ST-STORAGE-FAIL','브라우저 저장 실패 시 성공 화면/주문번호 없음, 재시도용 주문 유지',async p=>{
+  await p.addInitScript(()=>{Storage.prototype.setItem=function(){throw new DOMException('QA quota','QuotaExceededError');};});
+  await p.reload();await payment(p);await act(p,'pay','[data-method="card"]');
+  await p.getByText('주문을 저장하지 못했습니다.',{exact:false}).waitFor();
+  assert.equal(await p.locator('.order-number').count(),0);assert.equal(await storage(p),null);
+  await act(p,'back-cart');assert.equal(await p.locator('.cart-item').count(),1);
+});
+add('ST-PHONE-NETWORK','동의·적립 후 요청 URL/본문에 테스트 전화번호 없음',async p=>{
+  const requests=[];p.on('request',r=>requests.push(r.url()+' '+(r.postData()||'')));
+  await rewards(p);await enroll(p);await act(p,'next-payment');await act(p,'pay','[data-method="card"]');await paid(p);
+  assert.ok(requests.every(r=>!r.includes('01000000000')&&!r.includes('010-0000-0000')));
+  return {observedRequests:requests.length,phoneInRequests:false};
+},'NEW-05');
+assert.equal(specs.length,69);
+
 export async function run(result){
  mkdirSync('output/playwright',{recursive:true});
  const server=createServer((req,res)=>{try{const p=resolve('.'+decodeURIComponent(new URL(req.url,'http://local').pathname));if(!p.startsWith(process.cwd()+'/'))throw Error();res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css'})[extname(p)]||'application/octet-stream');res.end(readFileSync(p));}catch{res.statusCode=404;res.end();}});
@@ -58,7 +93,7 @@ export async function run(result){
  let browser;
  try{browser=await chromium.launch();result.environment.browser=browser.version();
  for(const c of specs.filter(c=>!process.env.QA_CASES || process.env.QA_CASES.split(',').includes(c.id))){const context=await browser.newContext({viewport:{width:540,height:960}});const p=await context.newPage();p.setDefaultTimeout(6000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
- try{if(c.id==='ST-OFFLINE')await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());if(['ST-IDLE','ST-PENDING-RESET'].includes(c.id))await p.clock.install();await p.goto(url,{waitUntil:'domcontentloaded'});await c.run(p);assert.deepEqual(errors,[]);result.cases.push({id:c.id,bug:c.bug,expected:c.expected,actual:'Assertions satisfied in Chromium',status:'Pass'});}catch(e){await p.screenshot({path:`output/playwright/${c.id.replace(/[^\w-]/g,'_')}.png`}).catch(()=>{});result.cases.push({id:c.id,bug:c.bug,expected:c.expected,actual:e.stack,status:'Fail'});}finally{await context.close();}
+ try{if(c.id==='ST-OFFLINE')await context.route('**/*',r=>new URL(r.request().url()).hostname==='127.0.0.1'?r.continue():r.abort());if(['ST-IDLE','ST-PENDING-RESET'].includes(c.id))await p.clock.install();await p.goto(url,{waitUntil:'domcontentloaded'});const observation=await c.run(p);assert.deepEqual(errors,[]);result.cases.push({id:c.id,bug:c.bug,expected:c.expected,actual:observation||'Assertions satisfied in Chromium',status:'Pass'});}catch(e){await p.screenshot({path:`output/playwright/${c.id.replace(/[^\w-]/g,'_')}.png`}).catch(()=>{});result.cases.push({id:c.id,bug:c.bug,expected:c.expected,actual:e.stack,status:'Fail'});}finally{await context.close();}
  console.log(c.id,result.cases.at(-1).status);
  }
  }finally{result.imageAudit=imageAudit;await browser?.close();await new Promise(r=>server.close(r));}
