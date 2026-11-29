@@ -1,0 +1,63 @@
+{
+  "codeCommit": "1f6f4044088eff2d66431ad7d7850151d3b18a20",
+  "method": "UTF-8 splitlines physical lines; nonblank excludes empty whitespace; comments included; minified CSS is one physical line. Generated HTML, tests, dependencies, docs excluded.",
+  "files": [
+    {
+      "path": "index.html",
+      "physicalLines": 17,
+      "nonBlankLines": 17
+    },
+    {
+      "path": "style.css",
+      "physicalLines": 18,
+      "nonBlankLines": 17
+    },
+    {
+      "path": "build.js",
+      "physicalLines": 17,
+      "nonBlankLines": 17
+    },
+    {
+      "path": "js/app.js",
+      "physicalLines": 185,
+      "nonBlankLines": 185
+    },
+    {
+      "path": "js/cart.js",
+      "physicalLines": 36,
+      "nonBlankLines": 36
+    },
+    {
+      "path": "js/menu-data.js",
+      "physicalLines": 43,
+      "nonBlankLines": 43
+    },
+    {
+      "path": "js/menu.js",
+      "physicalLines": 6,
+      "nonBlankLines": 6
+    },
+    {
+      "path": "js/order.js",
+      "physicalLines": 41,
+      "nonBlankLines": 41
+    },
+    {
+      "path": "js/payment.js",
+      "physicalLines": 15,
+      "nonBlankLines": 15
+    },
+    {
+      "path": "js/stamp.js",
+      "physicalLines": 20,
+      "nonBlankLines": 20
+    },
+    {
+      "path": "js/view.js",
+      "physicalLines": 84,
+      "nonBlankLines": 84
+    }
+  ],
+  "totalPhysical": 482,
+  "totalNonBlank": 481
+}
