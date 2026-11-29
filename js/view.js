@@ -25,10 +25,10 @@ export function optionsView(item) {
     ${m.options.map(o => `<fieldset><legend><span>${o.label}</span> ${o.name}</legend><div class="option-choices">${o.choices.map(c => `<button data-action="option" data-option="${o.name}" data-value="${c}" aria-pressed="${item.selected[o.name] === c}">${c}${o.extraPrice?.[c] ? `<small>+${money(o.extraPrice[c])}원</small>` : ''}</button>`).join('')}</div></fieldset>`).join('')}
     ${m.options.length ? '' : '<p class="option-note">옵션 없이 즐기는 메뉴입니다.<br>원하시는 수량을 선택해 주세요.</p>'}
     <fieldset><legend><span>QUANTITY</span> 수량 <small>최대 10개</small></legend>${quantityControl(item.quantity, 'option-quantity')}</fieldset></div>
-    <footer class="bottom-bar"><div class="total"><span>TOTAL <small>선택 금액</small></span><strong>${money(itemPrice(item))}<small>원</small></strong></div><div class="actions"><button data-action="close-options">취소</button><button class="primary" data-action="add">담기</button></div></footer>`;
+    <footer class="bottom-bar"><div class="total"><span>TOTAL <small>선택 금액</small></span><strong>${money(itemPrice(item))}<small>원</small></strong></div><div class="actions"><button data-action="close-options">취소</button><button class="primary" data-action="add">${item.editIndex === undefined ? '담기' : '수정 완료'}</button></div></footer>`;
 }
 export function cartView(cart, orderType) {
-  return `${header()}<section class="page-content scroll-area">${title('MY ORDER', '장바구니', orderType)}<div class="cart-list">${cart.items.length ? cart.items.map((item, i) => `<article class="cart-item">${picture(item.menu)}<div class="cart-detail"><h2>${item.menu.nameEn}</h2><p>${item.menu.name}</p><small>${Object.values(item.selected).join(' · ') || '기본'}</small>${quantityControl(item.quantity, 'cart-quantity', i)}</div><div class="line-price"><button class="delete" data-action="remove" data-index="${i}" aria-label="${item.menu.name} 삭제">삭제</button><strong>${money(itemPrice(item))}<small>원</small></strong></div></article>`).join('') : '<div class="empty"><span>YOUR NEXT<br>GREEN MOMENT.</span><p>장바구니가 비어 있어요.<br>좋아하는 메뉴를 담아 주세요.</p></div>'}</div></section>
+  return `${header()}<section class="page-content scroll-area">${title('MY ORDER', '장바구니', orderType)}<div class="cart-list">${cart.items.length ? cart.items.map((item, i) => `<article class="cart-item">${picture(item.menu)}<div class="cart-detail"><h2>${item.menu.nameEn}</h2><p>${item.menu.name}</p><small>${Object.values(item.selected).join(' · ') || '기본'}</small>${quantityControl(item.quantity, 'cart-quantity', i)}<button class="edit-options" data-action="edit-item" data-index="${i}">옵션 수정</button></div><div class="line-price"><button class="delete" data-action="remove" data-index="${i}" aria-label="${item.menu.name} 삭제">삭제</button><strong>${money(itemPrice(item))}<small>원</small></strong></div></article>`).join('') : '<div class="empty"><span>YOUR NEXT<br>GREEN MOMENT.</span><p>장바구니가 비어 있어요.<br>좋아하는 메뉴를 담아 주세요.</p></div>'}</div></section>
     <footer class="bottom-bar"><div class="total"><span>TOTAL <small>총 주문 금액</small></span><strong>${money(cart.getTotal())}<small>원</small></strong></div><div class="actions"><button data-action="back-menu">메뉴 추가</button><button class="primary" data-action="checkout" ${cart.items.length ? '' : 'disabled'}>결제하기</button></div></footer>`;
 }
 export function paymentView(total, orderType, pending, error = '') {
@@ -50,9 +50,8 @@ export function rewardsView(rewards, total) {
     <div class="consent-panel"><strong>개인정보 수집·이용 동의</strong><p>수집 항목: 휴대전화번호, 적립 금액<br>이용 목적: 적립 내역 조회 및 적립<br>보관: 이 브라우저의 데이터 삭제 시까지<br>동의를 거부해도 적립 없이 주문할 수 있습니다.</p><label><input id="consent" type="checkbox" ${rewards.consent ? 'checked' : ''}> 위 내용에 동의합니다</label></div>
     <label class="sr-only" for="phone">적립할 휴대전화번호</label><input id="phone" class="phone-input" type="tel" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="010-0000-0000" value="${formatted}" ${rewards.consent ? '' : 'disabled'} aria-describedby="phone-help"><p id="phone-help" class="phone-help">010으로 시작하는 11자리 번호</p>
     <div class="keypad">${['1','2','3','4','5','6','7','8','9','010','0','지우기','전체 삭제'].map(key => `<button data-action="key" data-key="${key}" ${rewards.consent && (key !== '010' || !rewards.phone) ? '' : 'disabled'} class="${key === '전체 삭제' ? 'clear-key text-key' : key === '지우기' ? 'text-key' : ''}">${key}</button>`).join('')}</div>
-    ${rewards.balance !== null ? `<div class="reward-balance"><span>현재 적립금</span><strong>${money(rewards.balance)}원</strong></div><div class="expected-reward"><span>이번 주문 적립 예정</span><strong>+${money(Math.floor(total / 50))}원</strong></div>` : ''}
-    <div class="feedback ${rewards.error ? 'error' : ''}" role="status">${escape(rewards.error)}</div></section>
-    <footer class="bottom-bar"><div class="actions"><button data-action="skip-rewards">건너뛰기</button><button class="primary" data-action="${rewards.balance === null ? 'lookup-rewards' : 'next-payment'}" ${rewards.consent ? '' : 'disabled'}>${rewards.balance === null ? '적립 조회' : '다음'}</button></div></footer>`;
+    </section>
+    <footer class="bottom-bar"><div id="reward-result" role="status" tabindex="-1">${rewards.balance !== null ? `<div class="reward-balance"><span>현재 적립금</span><strong>${money(rewards.balance)}원</strong></div><div class="expected-reward"><span>이번 주문 적립 예정</span><strong>+${money(Math.floor(total / 50))}원</strong></div>` : ''}<div class="feedback ${rewards.error ? 'error' : ''}">${escape(rewards.error)}</div></div><div class="actions"><button data-action="back-cart">이전</button><button data-action="skip-rewards">건너뛰기</button><button class="primary" data-action="${rewards.balance === null ? 'lookup-rewards' : 'next-payment'}" ${rewards.consent ? '' : 'disabled'}>${rewards.balance === null ? '적립 조회' : '다음'}</button></div></footer>`;
 }
 export function replaceMarkup(container, markup) {
   const active = container.ownerDocument?.activeElement;
@@ -64,7 +63,7 @@ export function replaceMarkup(container, markup) {
   const controls = [...container.querySelectorAll('button, input')].filter(control => !control.disabled);
   const match = controls.find(control => id ? control.id === id : data?.action && Object.keys(data).every(key => control.dataset[key] === data[key]));
   const fallback = data?.action?.endsWith('quantity') && controls.find(control => control.dataset.action === data.action && control.dataset.index === data.index);
-  (match || fallback)?.focus();
+  if (match || fallback) (match || fallback).focus();
 }
 export function providersView(total, orderType) {
   return `${header()}<section class="page-content scroll-area">${title('EASY PAY', '사용하실 간편결제를 선택해 주세요', orderType)}

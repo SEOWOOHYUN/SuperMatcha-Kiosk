@@ -18,6 +18,12 @@ export class CartModel {
     }
     this.items.push({ menu, selected: choices, quantity });
   }
+  update(index, selected, quantity) {
+    if (!this.items[index]) throw new Error('장바구니 항목을 찾을 수 없습니다.');
+    const replacement = new CartModel();
+    replacement.add(this.items[index].menu, selected, quantity);
+    this.items[index] = replacement.items[0];
+  }
   setQuantity(index, quantity) {
     validateQuantity(quantity);
     if (!this.items[index]) throw new Error('장바구니 항목을 찾을 수 없습니다.');
