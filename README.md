@@ -21,3 +21,7 @@
 `index.html`을 파일로 직접 열면 실행 안내가 표시됩니다. `npm start` 후 로컬 주소를 사용하거나 `npm run build` 후 `kiosk.html`을 여세요. 네트워크가 없어도 메뉴명·옵션과 가상 주문은 이용 가능하며 사진은 대체 안내가 나옵니다.
 
 테스트 설치/실행과 원본 미확보 내역은 [qa/README.md](qa/README.md), 결함·설계 변경·P3 영향·검증 한계는 [docs/final-qa.md](docs/final-qa.md), 메뉴별 구현값과 승인 여부는 [docs/menu-audit.json](docs/menu-audit.json)을 확인하세요. 가상 결제이며 실제 단말기/PG/직원 시스템은 포함하지 않습니다.
+
+## 확정된 기획 인계본
+
+[최종 인계 문서](docs/FINAL-HANDOFF.md)에 버전·실행본 SHA-256·요구사항별 검증·미검증 항목을 고정했습니다. 해당 범위의 과제 제출본으로 확정하며 별도 승인 없이 기능을 변경하지 않습니다. PR #2의 병합이나 상용화 승인을 의미하지 않습니다.

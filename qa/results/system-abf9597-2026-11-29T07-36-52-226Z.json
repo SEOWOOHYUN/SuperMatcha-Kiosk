@@ -1,0 +1,79 @@
+{
+  "startedAt": "2026-11-29T07:36:52.226Z",
+  "commit": "abf9597ab9f7f4faae08447ebae9853df101a01d",
+  "dirty": false,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "159.0.8154.6"
+  },
+  "provenance": "New QA reconstruction; not historical round1/round2",
+  "cases": [
+    {
+      "id": "ST-RETURN-10S-card",
+      "bug": "",
+      "expected": "완료 후 9초에는 주문번호 유지, 10초±1초에 초기화; 적립/번호는 보존",
+      "actual": {
+        "elapsedMs": 9605,
+        "timer": "real browser clock",
+        "storagePreserved": true,
+        "sessionCleared": true
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "ST-RETURN-10S-easy",
+      "bug": "",
+      "expected": "완료 후 9초에는 주문번호 유지, 10초±1초에 초기화; 적립/번호는 보존",
+      "actual": {
+        "elapsedMs": 9599,
+        "timer": "real browser clock",
+        "storagePreserved": true,
+        "sessionCleared": true
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "ST-RETURN-MANUAL",
+      "bug": "",
+      "expected": "완료 확인 버튼 즉시 첫 화면 복귀",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-ARTIFACT",
+      "bug": "",
+      "expected": "고정 제출 HTML에서 주문 완료 가능",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-STORAGE-FAIL",
+      "bug": "",
+      "expected": "브라우저 저장 실패 시 성공 화면/주문번호 없음, 재시도용 주문 유지",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-PHONE-NETWORK",
+      "bug": "NEW-05",
+      "expected": "동의·적립 후 요청 URL/본문에 테스트 전화번호 없음",
+      "actual": {
+        "observedRequests": 11,
+        "phoneInRequests": false
+      },
+      "status": "Pass"
+    }
+  ],
+  "imageAudit": [],
+  "finishedAt": "2026-11-29T07:37:46.624Z",
+  "summary": {
+    "Pass": 6,
+    "Fail": 0,
+    "Blocked": 0
+  },
+  "filter": "ST-RETURN-10S-card,ST-RETURN-10S-easy,ST-RETURN-MANUAL,ST-ARTIFACT,ST-STORAGE-FAIL,ST-PHONE-NETWORK",
+  "buildSha256": "2c35762a03441f5c9e2e8219dfa74754f8ad1eaa371119994ddd372e1248a108"
+}
