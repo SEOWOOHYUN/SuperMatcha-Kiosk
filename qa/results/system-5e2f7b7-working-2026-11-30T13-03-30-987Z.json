@@ -1,0 +1,45 @@
+{
+  "startedAt": "2026-11-30T13:03:30.987Z",
+  "commit": "5e2f7b75e1a3ad845c45ecde88ca532c5e6beb64",
+  "dirty": true,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "159.0.8154.6"
+  },
+  "provenance": "New QA reconstruction; not historical round1/round2",
+  "cases": [
+    {
+      "id": "ST-OPTION-PRICES",
+      "bug": "",
+      "expected": "두유500/오트1000/샷500 표시 및 조합 가격",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-OPTION-EDIT-SHOT",
+      "bug": "",
+      "expected": "우유/샷 수정 및 수량2개 금액 갱신",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-SHOT-COFFEE-ONLY",
+      "bug": "",
+      "expected": "말차·보리 샷 없음, 커피 샷 추가 유지",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    }
+  ],
+  "imageAudit": [],
+  "finishedAt": "2026-11-30T13:03:46.453Z",
+  "summary": {
+    "Pass": 3,
+    "Fail": 0,
+    "Blocked": 0
+  },
+  "filter": "ST-OPTION-PRICES,ST-OPTION-EDIT-SHOT,ST-SHOT-COFFEE-ONLY",
+  "buildSha256": "6681a4798545580edb0cf74c6bfb7478646183eb59d7078498db1c1ad3675e2d"
+}
