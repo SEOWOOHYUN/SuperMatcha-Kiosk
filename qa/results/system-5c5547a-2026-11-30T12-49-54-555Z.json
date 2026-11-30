@@ -1,0 +1,104 @@
+{
+  "startedAt": "2026-11-30T12:49:54.555Z",
+  "commit": "5c5547a4f517359ae2ec8833be9ce32751b339bd",
+  "dirty": false,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "159.0.8154.6"
+  },
+  "provenance": "New QA reconstruction; not historical round1/round2",
+  "cases": [
+    {
+      "id": "ST-MENU-M01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-S01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-C01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CART-EDIT",
+      "bug": "",
+      "expected": "M01 우유 변경 후 6800원",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-OPTION-PRICES",
+      "bug": "",
+      "expected": "두유500/오트1000/샷500 표시 및 조합 가격",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-OPTION-EDIT-SHOT",
+      "bug": "",
+      "expected": "우유/샷 수정 및 수량2개 금액 갱신",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-SWEETNESS-FOUR",
+      "bug": "",
+      "expected": "30/50/70/100 당도 선택 및 장바구니 유지",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    }
+  ],
+  "imageAudit": [
+    {
+      "id": "NEW-03-M01",
+      "url": "https://supermatcha.com/web/product/medium/202603/f600ea94f32f2261de578d70b282879a.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-S01",
+      "url": "https://supermatcha.com/web/product/medium/202603/724c7a05c23e87caa69aca99d8f43b10.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-C01",
+      "url": "https://supermatcha.com/web/product/medium/202611/d9dbf74a82b91d0b18d88032e0353895.png",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    }
+  ],
+  "finishedAt": "2026-11-30T12:50:15.613Z",
+  "summary": {
+    "Pass": 7,
+    "Fail": 0,
+    "Blocked": 0
+  },
+  "filter": "ST-OPTION-PRICES,ST-OPTION-EDIT-SHOT,ST-SWEETNESS-FOUR,ST-CART-EDIT,ST-MENU-M01,ST-MENU-C01,ST-MENU-S01",
+  "buildSha256": "887ac6323870aea154c619f1443bfd8f4313a0cd83b59a1784dd707f6311cce3"
+}

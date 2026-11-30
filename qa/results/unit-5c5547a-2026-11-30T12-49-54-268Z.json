@@ -1,0 +1,474 @@
+{
+  "startedAt": "2026-11-30T12:49:54.268Z",
+  "commit": "5c5547a4f517359ae2ec8833be9ce32751b339bd",
+  "dirty": false,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64"
+  },
+  "provenance": "New QA reconstruction; not historical round1/round2",
+  "cases": [
+    {
+      "id": "UT-MENU-M01",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-M02",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-M03",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-M04",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-M05",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-M06",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-M07",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-M08",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-B01",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-B02",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-B03",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-B04",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-B05",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-R01",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-R02",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-S01",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-S02",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-S03",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-C01",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-C02",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-K01",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-K02",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-K03",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-K04",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-K05",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-K06",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-K07",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-MENU-K08",
+      "bug": "NEW-02",
+      "expected": "기본 옵션으로 담은 금액이 메뉴 가격과 같음; ID/URL 유효",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-CATEGORY-SUPER MATCHA",
+      "bug": "",
+      "expected": "분류에 속한 메뉴만 반환",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-CATEGORY-SUPER BORI",
+      "bug": "",
+      "expected": "분류에 속한 메뉴만 반환",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-CATEGORY-REFRESHERS",
+      "bug": "",
+      "expected": "분류에 속한 메뉴만 반환",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-CATEGORY-SOFT SERVE",
+      "bug": "",
+      "expected": "분류에 속한 메뉴만 반환",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-CATEGORY-COFFEE",
+      "bug": "",
+      "expected": "분류에 속한 메뉴만 반환",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-CATEGORY-BAKERY",
+      "bug": "",
+      "expected": "분류에 속한 메뉴만 반환",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-QUANTITY-1",
+      "bug": "",
+      "expected": "1개 금액 정확",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-QUANTITY-2",
+      "bug": "",
+      "expected": "2개 금액 정확",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-QUANTITY-3",
+      "bug": "",
+      "expected": "3개 금액 정확",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-QUANTITY-4",
+      "bug": "",
+      "expected": "4개 금액 정확",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-QUANTITY-5",
+      "bug": "",
+      "expected": "5개 금액 정확",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-QUANTITY-6",
+      "bug": "",
+      "expected": "6개 금액 정확",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-QUANTITY-7",
+      "bug": "",
+      "expected": "7개 금액 정확",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-QUANTITY-8",
+      "bug": "",
+      "expected": "8개 금액 정확",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-QUANTITY-9",
+      "bug": "",
+      "expected": "9개 금액 정확",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-QUANTITY-10",
+      "bug": "",
+      "expected": "10개 금액 정확",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-INVALID-0",
+      "bug": "",
+      "expected": "잘못된 수량 거부, 장바구니 불변",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-INVALID-1",
+      "bug": "",
+      "expected": "잘못된 수량 거부, 장바구니 불변",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-INVALID-2",
+      "bug": "",
+      "expected": "잘못된 수량 거부, 장바구니 불변",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-INVALID-3",
+      "bug": "",
+      "expected": "잘못된 수량 거부, 장바구니 불변",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-INVALID-4",
+      "bug": "",
+      "expected": "잘못된 수량 거부, 장바구니 불변",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-INVALID-5",
+      "bug": "",
+      "expected": "잘못된 수량 거부, 장바구니 불변",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-INVALID-6",
+      "bug": "",
+      "expected": "잘못된 수량 거부, 장바구니 불변",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-INVALID-7",
+      "bug": "",
+      "expected": "잘못된 수량 거부, 장바구니 불변",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-FOCUS-MISSING",
+      "bug": "BUG-001",
+      "expected": "화면 전환에서 대상 없어도 예외 없음",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-EDIT",
+      "bug": "",
+      "expected": "옵션 수정 금액 갱신",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-EDIT-ATOMIC",
+      "bug": "",
+      "expected": "잘못된 옵션 수정은 기존 항목 보존",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-ORDER-SNAPSHOT",
+      "bug": "NEW-07",
+      "expected": "주문 스냅샷은 장바구니 수정/삭제와 독립",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-ORDER-MISMATCH",
+      "bug": "NEW-07",
+      "expected": "금액 불일치 저장 안 함",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-REWARDS",
+      "bug": "",
+      "expected": "5800원 2%=116원",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-CONSENT",
+      "bug": "NEW-05",
+      "expected": "동의 거부 등록 차단",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-KEYPAD",
+      "bug": "",
+      "expected": "010 중복 입력 방지",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-CORRUPT",
+      "bug": "",
+      "expected": "손상 저장소 덮어쓰기 없음",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-STORAGE-FAIL",
+      "bug": "",
+      "expected": "저장 실패 성공 반환 안 함",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-NUMBER",
+      "bug": "",
+      "expected": "연속 성공 주문번호 증가",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    },
+    {
+      "id": "UT-PRIVACY",
+      "bug": "NEW-06",
+      "expected": "적립 없이 완료하면 전화번호/결제 정보 미저장",
+      "actual": "All stated assertions satisfied",
+      "status": "Pass"
+    }
+  ],
+  "developmentTests": {
+    "status": "Pass",
+    "output": "✔ standalone build starts the actual app without module loading or a server (26.429458ms)\n✔ controller waits for provider and scan, credits once, then clears the order (73.508834ms)\n✔ failed card payment keeps the cart and skipped rewards stay absent after retry (20.847459ms)\n✔ card insertion waits for confirmation and receipt retains items after cart clears (21.727084ms)\n✔ easy payment failure has a dedicated result and retry does not issue a duplicate order (21.98875ms)\n✔ order options and cart can increase beyond ten without service badges (23.346458ms)\n✔ option surcharges and quantities determine totals, deletion clears total (0.754208ms)\n✔ reject invalid quantity and unsupported options without mutating cart (0.140917ms)\n✔ default options are valid and selected objects are copied (0.047625ms)\n✔ quantities above ten and revised sweetness work (0.280917ms)\n✔ milk and shot surcharges combine per drink and survive cart editing (0.075709ms)\n✔ shot availability follows drink categories without changing base prices (0.574041ms)\n✔ all four sweetness values are selectable with thirty as default (0.135834ms)\n✔ same-screen replacement restores the active option control (0.758583ms)\n✔ quantity limit moves focus to the remaining enabled quantity button (0.062667ms)\n✔ navigation with no remaining matching control does not call false.focus (0.078166ms)\n✔ each category filters menus without leaking other categories (1.075667ms)\n✔ payment rejects empty/invalid totals and unknown methods (1.474917ms)\n✔ payment blocks double submission and supports explicit failure then retry (0.495958ms)\n✔ order numbers survive model reload and storage failure never reports success (0.21625ms)\n✔ corrupt persisted state is reported, never overwritten (0.095042ms)\n✔ easy payment requires a supported provider before scanning can pay (0.06425ms)\n✔ each supported easy-pay provider can finish a simulated scan (0.078166ms)\n✔ previous balance only: quote does not add prospective earnings or write (2.178208ms)\n✔ partial redemption earns two percent of cash and deducts atomically (0.240792ms)\n✔ full redemption earns zero and retains surplus (0.1015ms)\n✔ invalid redemptions and missing consent never mutate storage (0.19725ms)\n✔ redemption cannot exceed order total (0.103292ms)\n✔ balance changed after lookup is rechecked before completion (0.11275ms)\n✔ failed storage preserves old balance and order number (0.579417ms)\n✔ earned rewards become spendable only in next order (0.104875ms)\n✔ failed authorization does not redeem; rewards-only authorization is zero-only (0.685458ms)\n✔ 2 percent rounds down to whole won (0.342959ms)\n✔ only consented valid phones can look up balances (0.120792ms)\n✔ completion adds 2 percent cumulatively while skip does not create any phone record (0.412875ms)\n✔ consent rejection and failed storage do not issue order or partial credit (0.075375ms)\n✔ phone keypad inserts 010 once and enforces an eleven-digit maximum (0.11225ms)\nℹ tests 37\nℹ suites 0\nℹ pass 37\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 223.730625\n"
+  },
+  "finishedAt": "2026-11-30T12:49:54.515Z",
+  "summary": {
+    "Pass": 64,
+    "Fail": 0,
+    "Blocked": 0
+  },
+  "filter": null,
+  "buildSha256": "887ac6323870aea154c619f1443bfd8f4313a0cd83b59a1784dd707f6311cce3"
+}

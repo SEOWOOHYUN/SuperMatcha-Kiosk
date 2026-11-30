@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-11-30T12:50:51.333Z",
+  "commit": "0cd419b2ccc4e7d405b5a488e8d165b32aed689f",
+  "dirty": false,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "159.0.8154.6"
+  },
+  "provenance": "New QA reconstruction; not historical round1/round2",
+  "cases": [
+    {
+      "id": "ST-SCAN-BUTTON-LABEL",
+      "bug": "",
+      "expected": "바코드 버튼의 정확한 문구는 스캔 완료",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    }
+  ],
+  "imageAudit": [],
+  "finishedAt": "2026-11-30T12:50:55.025Z",
+  "summary": {
+    "Pass": 1,
+    "Fail": 0,
+    "Blocked": 0
+  },
+  "filter": "ST-SCAN-BUTTON-LABEL",
+  "buildSha256": "887ac6323870aea154c619f1443bfd8f4313a0cd83b59a1784dd707f6311cce3"
+}
