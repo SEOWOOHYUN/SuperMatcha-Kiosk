@@ -22,7 +22,7 @@ export class OrderModel {
     if (details) {
       if (!['먹고 가기', '포장하기'].includes(details.orderType) || !['card', 'kakao', 'toss', 'naver'].includes(details.method) || !Array.isArray(details.items) || !details.items.length) throw new Error('주문 정보를 확인해 주세요.');
       const items = structuredClone(details.items);
-      if (items.some(item => !Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > 10) || items.reduce((sum, item) => sum + itemPrice(item), 0) !== total) throw new Error('주문 내역과 금액이 일치하지 않습니다.');
+      if (items.some(item => !Number.isSafeInteger(item.quantity) || item.quantity < 1) || items.reduce((sum, item) => sum + itemPrice(item), 0) !== total) throw new Error('주문 내역과 금액이 일치하지 않습니다.');
       snapshot = {items, orderType: details.orderType, method: details.method};
     }
     const state = readState(this.storage);
