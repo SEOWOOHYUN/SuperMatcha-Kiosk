@@ -40,5 +40,5 @@ const rows = [
 ];
 export const menus = rows.map(([id, category, name, nameEn, price, image, tags, options]) => ({
   id, category: categories[category], name, nameEn, price,
-  image: `https://supermatcha.com/web/product/medium/${image}`, tags, options: [0,1,4].includes(category) ? [...options, shot] : options,
+  image: `https://supermatcha.com/web/product/medium/${image}`, tags, options: category === 4 ? [...options, shot] : options,
 }));

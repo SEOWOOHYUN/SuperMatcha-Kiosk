@@ -47,15 +47,15 @@ test('quantities above ten and revised sweetness work', () => {
 test('milk and shot surcharges combine per drink and survive cart editing', () => {
   for (const [milk, extra] of [['기본 우유',0],['두유',500],['오트 밀크',1000]]) {
     const cart = new CartModel();
-    cart.add(menus.get('M01'), {우유:milk,샷:'샷 추가'},2);
-    assert.equal(cart.getTotal(),(5800+extra+500)*2);
+    cart.add(menus.get('C02'), {우유:milk,샷:'샷 추가'},2);
+    assert.equal(cart.getTotal(),(5000+extra+500)*2);
     cart.update(0,{우유:milk,샷:'추가 안 함'},1);
-    assert.equal(cart.getTotal(),5800+extra);
+    assert.equal(cart.getTotal(),5000+extra);
   }
 });
 test('shot availability follows drink categories without changing base prices', () => {
   for (const category of menus.categories) for (const menu of menus.list(category)) {
-    const eligible=['SUPER MATCHA','SUPER BORI','COFFEE'].includes(category);
+    const eligible=category === 'COFFEE';
     assert.equal(menu.options.some(o=>o.name==='샷'),eligible);
     const cart=new CartModel();cart.add(menu);assert.equal(cart.getTotal(),menu.price);
     if (!eligible) assert.throws(()=>cart.add(menu,{샷:'샷 추가'}));
