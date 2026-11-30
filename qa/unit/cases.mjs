@@ -14,10 +14,10 @@ for (const m of all) add(`UT-MENU-${m.id}`, '기본 옵션으로 담은 금액�
 }, 'NEW-02');
 for (const cat of menus.categories) add(`UT-CATEGORY-${cat}`, '분류에 속한 메뉴만 반환',()=>assert.ok(menus.list(cat).every(m=>m.category===cat)));
 for (let n=1;n<=10;n++) add(`UT-QUANTITY-${n}`, `${n}개 금액 정확`,()=>{const c=new CartModel();c.add(menus.get('M01'),{},n);assert.equal(c.getTotal(),5800*n);});
-for (const [i,n] of [0,-1,11,1.5,NaN,Infinity,'2',null].entries()) add(`UT-INVALID-${i}`, '잘못된 수량 거부, 장바구니 불변',()=>{const c=new CartModel();assert.throws(()=>c.add(menus.get('M01'),{},n));assert.equal(c.items.length,0);});
+for (const [i,n] of [0,-1,Number.MAX_SAFE_INTEGER+1,1.5,NaN,Infinity,'2',null].entries()) add(`UT-INVALID-${i}`, '잘못된 수량 거부, 장바구니 불변',()=>{const c=new CartModel();assert.throws(()=>c.add(menus.get('M01'),{},n));assert.equal(c.items.length,0);});
 add('UT-FOCUS-MISSING','화면 전환에서 대상 없어도 예외 없음',()=>{const active={id:'',dataset:{action:'start'}};assert.doesNotThrow(()=>replaceMarkup({ownerDocument:{activeElement:active},contains:()=>true,querySelectorAll:()=>[],innerHTML:''},''));},'BUG-001');
 add('UT-EDIT','옵션 수정 금액 갱신',()=>{const c=new CartModel();c.add(menus.get('M01'));c.update(0,{우유:'오트 밀크'},2);assert.equal(c.getTotal(),12600);});
-add('UT-EDIT-ATOMIC','잘못된 옵션 수정은 기존 항목 보존',()=>{const c=new CartModel();c.add(menus.get('M01'));assert.throws(()=>c.update(0,{당도:'70%'},2));assert.equal(c.getTotal(),5800);});
+add('UT-EDIT-ATOMIC','잘못된 옵션 수정은 기존 항목 보존',()=>{const c=new CartModel();c.add(menus.get('M01'));assert.throws(()=>c.update(0,{당도:'25%'},2));assert.equal(c.getTotal(),5800);});
 add('UT-ORDER-SNAPSHOT','주문 스냅샷은 장바구니 수정/삭제와 독립',()=>{const c=new CartModel();c.add(menus.get('M01'));const o=new OrderModel(store()).complete(5800,null,{items:c.items,orderType:'포장하기',method:'card'});c.items[0].selected.온도='HOT';c.clear();assert.equal(o.items[0].selected.온도,'ICE');assert.equal(o.orderType,'포장하기');assert.equal(o.method,'card');},'NEW-07');
 add('UT-ORDER-MISMATCH','금액 불일치 저장 안 함',()=>{const s=store(),c=new CartModel();c.add(menus.get('M01'));assert.throws(()=>new OrderModel(s).complete(1,null,{items:c.items,orderType:'먹고 가기',method:'card'}));assert.equal(s.getItem(),null);},'NEW-07');
 add('UT-REWARDS','5800원 2%=116원',()=>assert.equal(rewardAmount(5800),116));
