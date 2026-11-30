@@ -9,7 +9,7 @@ const model=new MenuModel(), all=model.categories.flatMap(c=>model.list(c));
 const specs=[];
 const imageAudit=[];
 const add=(id,expected,run,bug='')=>specs.push({id,expected,run,bug});
-const act=async(p,action,extra='')=>{await p.locator(`[data-action="${action}"]${extra}`).click();await p.waitForTimeout(370);};
+const act=async(p,action,extra='')=>{await p.locator(`[data-action="${action}"]${extra}`).click();await p.waitForTimeout(370);if(action==='pay' && extra.includes('card') && await p.locator('[data-action="card-pay"]').count()){await p.locator('[data-action="card-pay"]').click();await p.waitForTimeout(370);}};
 const text=(p)=>p.locator('#kiosk').innerText();
 const storage=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('supermatcha_kiosk_v1')));
 async function menu(p){await act(p,'start','[data-type="포장하기"]');}
@@ -26,7 +26,7 @@ for(const cat of model.categories)add(`ST-CATEGORY-${cat}`,'선택한 카테고�
 add('ST-EMPTY','초기 장바구니 버튼 비활성',async p=>{await menu(p);assert.ok(await p.locator('[data-action="cart"]').isDisabled());});
 add('ST-CANCEL-OPTION','옵션 취소 시 장바구니 불변',async p=>{await menu(p);await act(p,'menu','[data-id="M01"]');await act(p,'close-options');assert.ok(await p.locator('[data-action="cart"]').isDisabled());});
 add('ST-CART-ADD','M01 기본 1개 5800원',async p=>{await cart(p);assert.ok((await text(p)).includes('5,800'));assert.equal(await p.locator('.cart-item').count(),1);});
-add('ST-CART-QUANTITY','M01 기본 1개에서 10개 증가 후 상한 비활성',async p=>{await cart(p);for(let i=1;i<10;i++)await p.locator('[data-action="cart-quantity"][data-delta="1"]').click();assert.equal(await p.locator('#kiosk output').innerText(),'10');assert.ok(await p.locator('#kiosk [data-delta="1"]').isDisabled());});
+add('ST-CART-QUANTITY','M01 기본 1개에서 11개까지 증가 허용',async p=>{await cart(p);for(let i=1;i<10;i++)await p.locator('[data-action="cart-quantity"][data-delta="1"]').click();assert.equal(await p.locator('#kiosk output').innerText(),'10');assert.ok(await p.locator('#kiosk [data-delta="1"]').isEnabled());await p.locator('#kiosk [data-delta="1"]').click();assert.equal(await p.locator('#kiosk output').innerText(),'11');});
 add('ST-CART-REMOVE','M01 1개 삭제 후 결제 비활성',async p=>{await cart(p);await act(p,'remove');assert.ok(await p.locator('[data-action="checkout"]').isDisabled());});
 add('ST-CART-EDIT','M01 우유 변경 후 6300원',async p=>{await cart(p);await act(p,'edit-item');await act(p,'option','[data-value="오트 밀크"]');await act(p,'add');assert.ok((await text(p)).includes('6,300'));assert.equal(await p.locator('.cart-item').count(),1);});
 add('ST-CART-EDIT-CANCEL','수정 취소 시 5800원 유지',async p=>{await cart(p);await act(p,'edit-item');await act(p,'option','[data-value="오트 밀크"]');await act(p,'close-options');assert.ok((await text(p)).includes('5,800'));});
@@ -39,14 +39,14 @@ add('ST-CONSENT-REVOKE','조회 후 철회 시 번호/잔액 삭제, 저장 없�
 add('ST-REWARD-BACK','이전 이동 후 재진입 시 동의·전화번호 초기화',async p=>{await rewards(p);await enroll(p);await act(p,'back-cart');await act(p,'checkout');assert.equal(await p.locator('#phone').inputValue(),'');assert.ok(!await p.locator('#consent').isChecked());},'NEW-05');
 add('ST-SKIP','적립 건너뛰기 주문 시 rewards 비어 있음',async p=>{await payment(p);await act(p,'pay','[data-method="card"]');await paid(p);assert.deepEqual((await storage(p)).rewards,{});});
 add('ST-CARD','카드 승인 후 번호 발급 및 116원 적립',async p=>{await rewards(p);await enroll(p);await act(p,'next-payment');await act(p,'pay','[data-method="card"]');await paid(p);assert.equal((await storage(p)).rewards['01000000000'],116);await p.screenshot({path:'output/playwright/payment-complete.png'});},'BUG-001');
-add('ST-FAIL-RETRY','실패 시 주문 저장 없음, 재시도 1회 발급',async p=>{await payment(p);await p.locator('#fail-payment').check();await act(p,'pay','[data-method="card"]');await p.getByText('결제가 완료되지 않았습니다.',{exact:false}).waitFor();assert.equal(await storage(p),null);await p.locator('#fail-payment').uncheck();await act(p,'pay','[data-method="card"]');await paid(p);});
+add('ST-FAIL-RETRY','실패 시 주문 저장 없음, 재시도 1회 발급',async p=>{await payment(p);await p.locator('#fail-payment').check();await act(p,'pay','[data-method="card"]');await p.getByText('결제가 승인되지 않았습니다.',{exact:false}).waitFor();assert.equal(await storage(p),null);await act(p,'retry-payment');await act(p,'card-pay');await paid(p);});
 for(const provider of ['kakao','toss','naver'])add(`ST-EASY-${provider}`,'제공사 선택 후 스캔 성공 주문번호 1 발급',async p=>{await payment(p);await act(p,'pay','[data-method="easy"]');await act(p,'provider',`[data-provider="${provider}"]`);await act(p,'scan-pay');await paid(p);});
-add('ST-DOUBLE-PAY','결제 버튼 더블탭해도 1회 발급',async p=>{await payment(p);await p.locator('[data-method="card"]').dblclick();await paid(p);},'BUG-002');
+add('ST-DOUBLE-PAY','카드 삽입 확인 더블탭해도 1회 발급',async p=>{await payment(p);await p.locator('[data-method="card"]').click();await p.waitForTimeout(370);await p.locator('[data-action="card-pay"]').dblclick();await paid(p);},'BUG-002');
 add('ST-DOUBLE-TRANSITION','더블탭 두 번째 이벤트가 새 화면 메뉴를 열지 않음',async p=>{await p.locator('[data-action="start"]').first().click();await p.locator('[data-id="M01"]').dispatchEvent('click',{detail:2});assert.ok(!await p.locator('#options').isVisible());},'BUG-002');
 add('ST-REPEAT-QUANTITY','수량 빠른 반복 입력 1→4 허용',async p=>{await cart(p);for(let i=0;i<3;i++)await p.locator('#kiosk [data-delta="1"]').click();assert.equal(await p.locator('#kiosk output').innerText(),'4');},'BUG-002');
 add('ST-REPEAT-KEYPAD','숫자 빠른 반복 입력 허용',async p=>{await rewards(p);await p.locator('#consent').check();await p.locator('[data-key="010"]').click();for(let i=0;i<8;i++)await p.locator('[data-key="0"]').click();assert.equal((await p.locator('#phone').inputValue()).replaceAll('-',''),'01000000000');},'BUG-002');
 add('ST-IDLE','마지막 입력부터 180초(1초 검사 오차) 후 전화번호·주문 초기화',async p=>{await rewards(p);await enroll(p);await p.clock.fastForward(181000);assert.equal(await p.locator('[data-action="start"]').count(),2);assert.equal(await storage(p),null);},'NEW-05');
-add('ST-PENDING-RESET','결제 진행 중 home 비활성 및 181초 경과에도 완료 보장',async p=>{await payment(p);await p.locator('[data-method="card"]').click();assert.ok(await p.locator('.home').isDisabled());await p.clock.fastForward(181000);await p.waitForTimeout(30);assert.equal((await storage(p)).lastOrderNo,1);});
+add('ST-PENDING-RESET','결제 진행 중 home 비활성 및 181초 경과에도 완료 보장',async p=>{await payment(p);await p.locator('[data-method="card"]').click();await p.waitForTimeout(370);await p.locator('[data-action="card-pay"]').click();assert.ok(await p.locator('.home').isDisabled());await p.clock.fastForward(181000);await p.waitForTimeout(30);assert.equal((await storage(p)).lastOrderNo,1);});
 add('ST-OFFLINE','외부 이미지·폰트 차단 상태 메뉴/옵션/가상주문 가능',async p=>{await cart(p);await p.locator('#kiosk .image-fallback').first().waitFor();await act(p,'checkout');await act(p,'skip-rewards');await act(p,'pay','[data-method="card"]');await paid(p);},'BUG-004');
 add('ST-FILE','index.html 직접 실행 안내 표시',async p=>{await p.goto(pathToFileURL(resolve('index.html')).href);assert.ok((await text(p)).includes('실행 방법 안내'));},'BUG-005');
 add('ST-PRIVACY','결제 후 저장소에 번호/적립만, 결제 민감정보 없음',async p=>{await payment(p);await act(p,'pay','[data-method="card"]');await paid(p);assert.deepEqual(Object.keys(await storage(p)).sort(),['lastOrderNo','rewards']);},'NEW-06');
@@ -69,14 +69,14 @@ for (const method of ['card','easy']) add(`ST-RETURN-10S-${method}`, '완료 후
   assert.equal(await p.locator('#phone').inputValue(),'');assert.ok(!await p.locator('#consent').isChecked());
   return {elapsedMs:Math.round(elapsed),timer:'real browser clock',storagePreserved:true,sessionCleared:true};
 });
-add('ST-RETURN-MANUAL','완료 확인 버튼 즉시 첫 화면 복귀',async p=>{await payment(p);await act(p,'pay','[data-method="card"]');await paid(p);await act(p,'finish');assert.equal(await p.locator('[data-action="start"]').count(),2);});
+add('ST-RETURN-MANUAL','완료 확인 버튼 즉시 첫 화면 복귀',async p=>{await payment(p);await act(p,'pay','[data-method="card"]');await paid(p);await act(p,'receipt','[data-kind="number"]');await act(p,'finish');assert.equal(await p.locator('[data-action="start"]').count(),2);});
 add('ST-ARTIFACT','고정 제출 HTML에서 주문 완료 가능',async p=>{await p.goto(new URL('qa/artifacts/kiosk-1f6f404.html',p.url()).href);await payment(p);await act(p,'pay','[data-method="card"]');await paid(p);});
 add('ST-STORAGE-FAIL','브라우저 저장 실패 시 성공 화면/주문번호 없음, 재시도용 주문 유지',async p=>{
   await p.addInitScript(()=>{Storage.prototype.setItem=function(){throw new DOMException('QA quota','QuotaExceededError');};});
   await p.reload();await payment(p);await act(p,'pay','[data-method="card"]');
   await p.getByText('주문을 저장하지 못했습니다.',{exact:false}).waitFor();
   assert.equal(await p.locator('.order-number').count(),0);assert.equal(await storage(p),null);
-  await act(p,'back-cart');assert.equal(await p.locator('.cart-item').count(),1);
+  await act(p,'back-payment');await act(p,'back-cart');assert.equal(await p.locator('.cart-item').count(),1);
 });
 add('ST-PHONE-NETWORK','동의·적립 후 요청 URL/본문에 테스트 전화번호 없음',async p=>{
   const requests=[];p.on('request',r=>requests.push(r.url()+' '+(r.postData()||'')));
@@ -84,16 +84,25 @@ add('ST-PHONE-NETWORK','동의·적립 후 요청 URL/본문에 테스트 전화
   assert.ok(requests.every(r=>!r.includes('01000000000')&&!r.includes('010-0000-0000')));
   return {observedRequests:requests.length,phoneInRequests:false};
 },'NEW-05');
-add('ST-EAT-IN','먹고가기 선택이 장바구니·결제·완료에 유지',async p=>{
+add('ST-EAT-IN','먹고가기 주문 완료; 장바구니·완료에는 이용방식 표시 생략',async p=>{
  await act(p,'start','[data-type="먹고 가기"]');await act(p,'menu','[data-id="M01"]');await act(p,'add');await act(p,'cart');
- assert.ok((await text(p)).includes('먹고 가기'));await act(p,'checkout');await act(p,'skip-rewards');assert.ok((await text(p)).includes('먹고 가기'));
- await act(p,'pay','[data-method="card"]');await paid(p);assert.ok((await text(p)).includes('먹고 가기'));
+ assert.ok(!(await text(p)).includes('먹고 가기'));await act(p,'checkout');await act(p,'skip-rewards');assert.ok((await text(p)).includes('먹고 가기'));
+ await act(p,'pay','[data-method="card"]');await paid(p);assert.ok(!(await text(p)).includes('먹고 가기'));
 });
 add('ST-EASY-FAIL-RETRY','간편결제 실패 후 저장 없음, 스캔 재시도에서 1회 주문 발급',async p=>{
  await payment(p);await p.locator('#fail-payment').check();await act(p,'pay','[data-method="easy"]');await act(p,'provider','[data-provider="toss"]');await act(p,'scan-pay');
- await p.getByText('결제가 완료되지 않았습니다.',{exact:false}).waitFor();assert.equal(await storage(p),null);await act(p,'scan-pay');await paid(p);
+ await p.getByText('결제가 승인되지 않았습니다.',{exact:false}).waitFor();assert.equal(await storage(p),null);await act(p,'retry-payment');await act(p,'scan-pay');await paid(p);
 });
-assert.equal(specs.length,71);
+async function seed(p,balance){await p.evaluate(value=>localStorage.setItem('supermatcha_kiosk_v1',JSON.stringify({lastOrderNo:0,rewards:{'01000000000':value}})),balance);}
+async function useBalance(p,balance){await seed(p,balance);await rewards(p);await enroll(p);await p.locator('#use-rewards').check();}
+add('ST-REDEEM-ZERO','현재 잔액 0원일 때 이번 적립 116원을 사용할 수 없음',async p=>{await seed(p,0);await rewards(p);await enroll(p);assert.ok(await p.locator('#use-rewards').isDisabled());assert.ok((await p.locator('#reward-result').innerText()).includes('116'));});
+for(const method of ['card','easy'])add(`ST-REDEEM-PARTIAL-${method}`,'기존 1000원 사용, 4800원 결제, 96원 적립',async p=>{await useBalance(p,1000);await act(p,'next-payment');assert.ok((await text(p)).includes('4,800'));await act(p,'pay',`[data-method="${method}"]`);if(method==='easy'){await act(p,'provider','[data-provider="naver"]');await act(p,'scan-pay');}await paid(p);assert.equal((await storage(p)).rewards['01000000000'],96);await act(p,'receipt','[data-kind="full"]');assert.ok((await text(p)).includes('1,000'));assert.ok((await text(p)).includes('4,800'));});
+add('ST-REDEEM-FULL','기존 6000원에서 5800원 사용, 카드 없이 잔액 200원',async p=>{await useBalance(p,6000);await p.screenshot({path:'output/playwright/redemption-choice.png'});await act(p,'next-payment');assert.equal(await p.locator('[data-action="pay"]').count(),0);await p.locator('[data-action="reward-pay"]').dblclick();await paid(p);assert.equal((await storage(p)).rewards['01000000000'],200);});
+add('ST-REDEEM-FAIL','실패 시 기존1000원 유지, 재시도 성공 때만 차감',async p=>{await useBalance(p,1000);await act(p,'next-payment');await p.locator('#fail-payment').check();await act(p,'pay','[data-method="card"]');await p.getByRole('heading',{name:'결제 실패',exact:true}).waitFor();assert.equal((await storage(p)).rewards['01000000000'],1000);assert.equal((await storage(p)).lastOrderNo,0);await act(p,'retry-payment');await act(p,'card-pay');await paid(p);assert.equal((await storage(p)).rewards['01000000000'],96);});
+add('ST-REDEEM-CANCEL','이전 이동/번호 변경 시 사용 선택 해제 및 잔액 유지',async p=>{await useBalance(p,1000);await p.locator('#phone').fill('01011111111');assert.equal(await p.locator('#use-rewards').count(),0);await act(p,'back-cart');await act(p,'checkout');assert.equal(await p.locator('#phone').inputValue(),'');assert.equal((await storage(p)).rewards['01000000000'],1000);});
+add('ST-REDEEM-STALE','조회 후 기존잔액 감소 시 결제 시작 전 차단',async p=>{await useBalance(p,1000);await act(p,'next-payment');await seed(p,0);await act(p,'pay','[data-method="card"]');await p.getByRole('heading',{name:'적립금 확인 실패'}).waitFor();assert.equal((await storage(p)).lastOrderNo,0);});
+add('ST-REDEEM-STORAGE','저장 실패 시 잔액/번호 유지',async p=>{await useBalance(p,1000);await p.evaluate(()=>{Storage.prototype.setItem=()=>{throw Error('QA quota');};});await act(p,'next-payment');await act(p,'pay','[data-method="card"]');await p.getByRole('heading',{name:'주문 처리 실패'}).waitFor();assert.equal((await storage(p)).rewards['01000000000'],1000);assert.equal((await storage(p)).lastOrderNo,0);});
+assert.equal(specs.length,79);
 
 export async function run(result){
  mkdirSync('output/playwright',{recursive:true});

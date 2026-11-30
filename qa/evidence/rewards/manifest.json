@@ -1,0 +1,15 @@
+{
+  "codeCommit": "49e8839",
+  "results": [
+    "qa/results/system-49e8839-2026-11-30T03-14-40-846Z.json",
+    "qa/results/unit-49e8839-2026-11-30T03-14-40-138Z.json"
+  ],
+  "artifact": "qa/artifacts/kiosk-rewards-49e8839.html",
+  "buildSha256": "e8ece92cc38c51790b992ceed24a73cd232a796fced1e60fb490836a3945884f",
+  "passed": {
+    "development": 34,
+    "unit": 64,
+    "system": 79
+  },
+  "previousFrozenSubmission": "561eb03"
+}

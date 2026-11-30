@@ -1,0 +1,80 @@
+{
+  "startedAt": "2026-11-30T03:13:01.455Z",
+  "commit": "5f88873ffe851036cefd2fc327975571504eeb9a",
+  "dirty": true,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "159.0.8154.6"
+  },
+  "provenance": "New QA reconstruction; not historical round1/round2",
+  "cases": [
+    {
+      "id": "ST-REDEEM-ZERO",
+      "bug": "",
+      "expected": "현재 잔액 0원일 때 이번 적립 116원을 사용할 수 없음",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REDEEM-PARTIAL-card",
+      "bug": "",
+      "expected": "기존 1000원 사용, 4800원 결제, 96원 적립",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REDEEM-PARTIAL-easy",
+      "bug": "",
+      "expected": "기존 1000원 사용, 4800원 결제, 96원 적립",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REDEEM-FULL",
+      "bug": "",
+      "expected": "기존 6000원에서 5800원 사용, 카드 없이 잔액 200원",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REDEEM-FAIL",
+      "bug": "",
+      "expected": "실패 시 기존1000원 유지, 재시도 성공 때만 차감",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REDEEM-CANCEL",
+      "bug": "",
+      "expected": "이전 이동/번호 변경 시 사용 선택 해제 및 잔액 유지",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REDEEM-STALE",
+      "bug": "",
+      "expected": "조회 후 기존잔액 감소 시 결제 시작 전 차단",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REDEEM-STORAGE",
+      "bug": "",
+      "expected": "저장 실패 시 잔액/번호 유지",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    }
+  ],
+  "imageAudit": [],
+  "finishedAt": "2026-11-30T03:13:43.248Z",
+  "summary": {
+    "Pass": 8,
+    "Fail": 0,
+    "Blocked": 0
+  },
+  "filter": "ST-REDEEM-ZERO,ST-REDEEM-PARTIAL-card,ST-REDEEM-PARTIAL-easy,ST-REDEEM-FULL,ST-REDEEM-FAIL,ST-REDEEM-CANCEL,ST-REDEEM-STALE,ST-REDEEM-STORAGE",
+  "buildSha256": "e8ece92cc38c51790b992ceed24a73cd232a796fced1e60fb490836a3945884f"
+}
