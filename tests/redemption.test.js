@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {OrderModel,readState} from '../js/order.js';
+import {PaymentModel} from '../js/payment.js';
+const phone='01000000000', enrollment={phone,consent:true};
+function fixture(balance=1000){let raw=JSON.stringify({lastOrderNo:0,rewards:{[phone]:balance}});const storage={getItem:()=>raw,setItem:(_,v)=>{raw=v;}};return {storage,order:new OrderModel(storage)};}
+test('previous balance only: quote does not add prospective earnings or write',()=>{const f=fixture(0);assert.equal(f.order.quote(5800,enrollment).earned,116);assert.throws(()=>f.order.quote(5800,enrollment,116));assert.equal(readState(f.storage).lastOrderNo,0);});
+test('partial redemption earns two percent of cash and deducts atomically',()=>{const f=fixture();const o=f.order.complete(5800,enrollment,null,1000);assert.equal(o.paid,4800);assert.equal(o.redeemed,1000);assert.equal(o.earned,96);assert.equal(o.balance,96);assert.equal(readState(f.storage).rewards[phone],96);});
+test('full redemption earns zero and retains surplus',()=>{const f=fixture(6000);const o=f.order.complete(5800,enrollment,null,5800);assert.equal(o.paid,0);assert.equal(o.earned,0);assert.equal(o.balance,200);});
+test('invalid redemptions and missing consent never mutate storage',()=>{const f=fixture();for(const v of [-1,0.5,NaN,Infinity,'100',1001])assert.throws(()=>f.order.complete(5800,enrollment,null,v));assert.throws(()=>f.order.complete(5800,null,null,1));assert.throws(()=>f.order.complete(5800,{phone,consent:false},null,1));assert.equal(readState(f.storage).rewards[phone],1000);});
+test('redemption cannot exceed order total',()=>{const f=fixture(10000);assert.throws(()=>f.order.complete(5800,enrollment,null,5801));});
+test('balance changed after lookup is rechecked before completion',()=>{const f=fixture();f.order.quote(5800,enrollment,1000);f.storage.setItem('',JSON.stringify({lastOrderNo:0,rewards:{[phone]:0}}));assert.throws(()=>f.order.complete(5800,enrollment,null,1000));assert.equal(readState(f.storage).lastOrderNo,0);});
+test('failed storage preserves old balance and order number',()=>{const f=fixture();f.storage.setItem=()=>{throw Error('quota');};assert.throws(()=>f.order.complete(5800,enrollment,null,1000));assert.deepEqual(readState(f.storage),{lastOrderNo:0,rewards:{[phone]:1000}});});
+test('earned rewards become spendable only in next order',()=>{const f=fixture(0);const first=f.order.complete(5800,enrollment);assert.equal(first.earned,116);const second=f.order.complete(5800,enrollment,null,116);assert.equal(second.paid,5684);assert.equal(second.earned,113);assert.equal(second.balance,113);});
+test('failed authorization does not redeem; rewards-only authorization is zero-only',async t=>{t.mock.timers.enable({apis:['setTimeout']});const f=fixture();const p=new PaymentModel();const promise=p.pay('card',4800,true);t.mock.timers.tick(1200);assert.equal(await promise,false);assert.equal(readState(f.storage).rewards[phone],1000);await assert.rejects(p.pay('rewards',1));await assert.rejects(p.pay('card',0));const full=p.pay('rewards',0);t.mock.timers.tick(1200);assert.equal(await full,true);});

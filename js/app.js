@@ -19,8 +19,9 @@ let receiptKind = 'number';
 let failureTitle = '결제 실패';
 const stamps = new StampModel();
 let enrollment = null;
-let rewards = {phone:'', consent:false, balance:null, error:''};
-function clearRewards() { enrollment = null; rewards = {phone:'', consent:false, balance:null, error:''}; }
+let redeemed = 0;
+let rewards = {phone:'', consent:false, balance:null, use:false, error:''};
+function clearRewards() { redeemed = 0; enrollment = null; rewards = {phone:'', consent:false, balance:null, use:false, error:''}; }
 const root = document.querySelector('#kiosk');
 const dialog = document.querySelector('#options');
 const announcer = document.querySelector('#announcer');
@@ -56,16 +57,16 @@ function render() {
   if (screen === 'cart') replaceMarkup(root, cartView(cart, orderType));
   if (screen === 'rewards') replaceMarkup(root, rewardsView(rewards, cart.getTotal()));
   if (screen === 'payment') {
-    replaceMarkup(root, paymentView(cart.getTotal(), orderType, payment.pending, paymentError));
+    replaceMarkup(root, paymentView(cart.getTotal() - redeemed, orderType, payment.pending, paymentError, redeemed));
     root.querySelector('.home').disabled = payment.pending;
   }
-  if (screen === 'easy-providers') replaceMarkup(root, providersView(cart.getTotal(), orderType));
+  if (screen === 'easy-providers') replaceMarkup(root, providersView(cart.getTotal() - redeemed, orderType));
   if (screen === 'barcode') {
-    replaceMarkup(root, barcodeView(easyProvider, cart.getTotal(), payment.pending, paymentError));
+    replaceMarkup(root, barcodeView(easyProvider, cart.getTotal() - redeemed, payment.pending, paymentError));
     root.querySelector('.home').disabled = payment.pending;
   }
   if (screen === 'card') {
-    replaceMarkup(root, cardView(cart.getTotal(), payment.pending));
+    replaceMarkup(root, cardView(cart.getTotal() - redeemed, payment.pending));
     root.querySelector('.home').disabled = payment.pending;
   }
   if (screen === 'failure') replaceMarkup(root, failureView(paymentError, failureTitle));
@@ -100,15 +101,18 @@ function closeOptions() {
 }
 dialog.addEventListener('cancel', event => { event.preventDefault(); closeOptions(); });
 document.addEventListener('change', event => {
+  if (event.target.id === 'use-rewards' && screen === 'rewards' && rewards.consent && rewards.balance !== null) {
+    rewards.use = event.target.checked; render(); return;
+  }
   if (event.target.id === 'consent') {
     rewards.consent = event.target.checked;
-    rewards.phone = ''; rewards.balance = null; rewards.error = ''; enrollment = null; render();
+    rewards.phone = ''; rewards.balance = null; rewards.use = false; redeemed = 0; rewards.error = ''; enrollment = null; render();
   }
 });
 document.addEventListener('input', event => {
   if (event.target.id === 'phone' && rewards.consent) {
     rewards.phone = event.target.value.replace(/\D/g, '').slice(0, 11);
-    rewards.balance = null; rewards.error = ''; enrollment = null; render();
+    rewards.balance = null; rewards.use = false; redeemed = 0; rewards.error = ''; enrollment = null; render();
     const input = root.querySelector('#phone'); input.focus(); input.setSelectionRange(input.value.length, input.value.length);
   }
 });
@@ -152,7 +156,7 @@ document.addEventListener('click', async event => {
     if (action === 'key' && rewards.consent) {
       const key = button.dataset.key;
       rewards.phone = editPhone(rewards.phone, key);
-      rewards.balance = null; rewards.error = ''; enrollment = null; render(); return;
+      rewards.balance = null; rewards.use = false; redeemed = 0; rewards.error = ''; enrollment = null; render(); return;
     }
     if (action === 'lookup-rewards') {
       try { rewards.balance = stamps.lookup(readState(storage), rewards.phone, rewards.consent); rewards.error = ''; }
@@ -161,7 +165,7 @@ document.addEventListener('click', async event => {
     }
     if (action === 'skip-rewards') { clearRewards(); return go('payment'); }
     if (action === 'next-payment' && rewards.consent && rewards.balance !== null) {
-      enrollment = {phone:rewards.phone, consent:true}; return go('payment');
+      enrollment = {phone:rewards.phone, consent:true}; redeemed = rewards.use ? Math.min(rewards.balance, cart.getTotal()) : 0; return go('payment');
     }
     if (action === 'back-cart') { clearRewards(); return go('cart'); }
     if (action === 'back-payment') { paymentError = ''; return go('payment'); }
@@ -181,13 +185,16 @@ document.addEventListener('click', async event => {
       paymentError = '';
       return go(button.dataset.method === 'easy' ? 'easy-providers' : 'card');
     }
-    if (((action === 'card-pay' && screen === 'card') || (action === 'scan-pay' && screen === 'barcode')) && cart.items.length) {
+    if (((action === 'card-pay' && screen === 'card') || (action === 'scan-pay' && screen === 'barcode') || (action === 'reward-pay' && screen === 'payment' && cart.getTotal() === redeemed)) && cart.items.length) {
       lastPaymentScreen = screen;
-      const method = screen === 'card' ? 'card' : 'easy';
+      const method = action === 'reward-pay' ? 'rewards' : screen === 'card' ? 'card' : 'easy';
       const fail = failNextPayment;
       failNextPayment = false;
       paymentError = '';
-      const result = payment.pay(method, cart.getTotal(), fail, easyProvider);
+      let quote;
+      try { quote = orders.quote(cart.getTotal(), enrollment, redeemed); }
+      catch (error) { failureTitle = '적립금 확인 실패'; paymentError = error.message; return go('failure'); }
+      const result = payment.pay(method, quote.paid, fail, easyProvider);
       render();
       try {
         if (!await result) {
@@ -195,8 +202,8 @@ document.addEventListener('click', async event => {
           paymentError = '결제가 승인되지 않았습니다. 카드 또는 결제 앱을 확인한 후 다시 시도해 주세요.';
           return go('failure');
         }
-        order = orders.complete(cart.getTotal(), enrollment, {items:cart.items, orderType, method:method === 'card' ? 'card' : easyProvider});
-        order.method = method === 'card' ? '카드 결제' : payProviders[easyProvider].name;
+        order = orders.complete(cart.getTotal(), enrollment, {items:cart.items, orderType, method:method === 'easy' ? easyProvider : method}, redeemed);
+        order.method = method === 'rewards' ? '적립금 결제' : method === 'card' ? '카드 결제' : payProviders[easyProvider].name;
         clearRewards();
         cart.clear();
         go('complete'); startCountdown(10);
