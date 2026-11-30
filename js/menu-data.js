@@ -1,8 +1,9 @@
 export const categories = ['SUPER MATCHA', 'SUPER BORI', 'REFRESHERS', 'SOFT SERVE', 'COFFEE', 'BAKERY'];
 export const categoryNames = ['말차', '보리', '에이드', '소프트 서브', '커피', '베이커리'];
 const temperature = { name: '온도', label: 'TEMPERATURE', choices: ['ICE', 'HOT'] };
-const sweetness = { name: '당도', label: 'SWEETNESS', choices: ['50%', '70%', '100%'] };
-const milk = { name: '우유', label: 'MILK', choices: ['기본 우유', '오트 밀크'], extraPrice: { '오트 밀크': 500 } };
+const sweetness = { name: '당도', label: 'SWEETNESS', choices: ['30%', '50%', '70%', '100%'] };
+const milk = { name: '우유', label: 'MILK', choices: ['기본 우유', '두유', '오트 밀크'], extraPrice: { '두유': 500, '오트 밀크': 1000 } };
+const shot = { name: '샷', label: 'SHOT', choices: ['추가 안 함', '샷 추가'], extraPrice: { '샷 추가': 500 } };
 const size = { name: '크기', label: 'SIZE', choices: ['조각', '홀'], extraPrice: { '홀': 18300 } };
 const latte = [temperature, sweetness, milk];
 const vegan = [temperature, sweetness];
@@ -39,5 +40,5 @@ const rows = [
 ];
 export const menus = rows.map(([id, category, name, nameEn, price, image, tags, options]) => ({
   id, category: categories[category], name, nameEn, price,
-  image: `https://supermatcha.com/web/product/medium/${image}`, tags, options,
+  image: `https://supermatcha.com/web/product/medium/${image}`, tags, options: [0,1,4].includes(category) ? [...options, shot] : options,
 }));
