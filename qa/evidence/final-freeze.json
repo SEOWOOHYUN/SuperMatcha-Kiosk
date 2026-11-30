@@ -1,0 +1,39 @@
+{
+  "applicationCommit": "1f6f4044088eff2d66431ad7d7850151d3b18a20",
+  "applicationUnchangedSince": "1f6f404",
+  "artifact": "qa/artifacts/kiosk-1f6f404.html",
+  "artifactSha256": "2c35762a03441f5c9e2e8219dfa74754f8ad1eaa371119994ddd372e1248a108",
+  "baselineResults": [
+    "qa/results/system-1f6f404-2026-11-29T03-13-04-290Z.json",
+    "qa/results/unit-1f6f404-2026-11-29T03-13-04-012Z.json"
+  ],
+  "supplementaryResults": [
+    "qa/results/system-abf9597-2026-11-29T07-36-52-226Z.json",
+    "qa/results/system-fcfeac9-2026-11-29T07-38-52-424Z.json"
+  ],
+  "verificationCommit": "fcfeac9a44905db50e6e98c11173cb574b50484f",
+  "counts": {
+    "development": 21,
+    "unit": 64,
+    "systemBaseline": 63,
+    "systemSupplementary": 8
+  },
+  "executionNote": "63 + 6 + 2 separately executed; not a single 71-case run",
+  "changePolicy": "No functional changes without separate user approval",
+  "manualChecks": "qa/evidence/manual-checks.json",
+  "files": {
+    "index.html": "b00829852faa0de1d3d7be29e519f56345e75f99913dfea6803f055ba716dc22",
+    "style.css": "92c3060dc6f78e88f36e16974a9898de6b5b3cf6aa0651a40c57a8c2cfe90590",
+    "build.js": "cc6f628e6506ec318e10081677b8f440540fdb860738c995d68d1e4fc9e4c5c5",
+    "package.json": "cbf628b921d615fc21aee5d8ed3fdcf2cde2b9155b6b5f70220527ee55987bad",
+    "package-lock.json": "de28e8808b928c8d28680ff7875358b76cab474e2299a3971cc18505e0f2f36c",
+    "js/app.js": "2df1b15caa308fee1ebb4c4f9c90044c4bcc1a79a011f733c29b3f5ebc49db0c",
+    "js/cart.js": "7f66702b3ee4f87824ca23222440c5fa58feed5cca080d3cf160e91d147d5ec5",
+    "js/menu-data.js": "7e4494b3a9b822338b10ee450ed8b5eb7dffc6f496e18e05d8b6033c7675da2e",
+    "js/menu.js": "f361ede809747cbe298f77c6dea413c0cea4493ac6c8826a5943a082756899b6",
+    "js/order.js": "7d98ab07e88093c14ce3dc1ac8953e20877b6a19d1a241e1088d7fa11be7dc28",
+    "js/payment.js": "5ea21b11f53bc52d199fcf3fa48658fe2b63ca6edb850f1b2e944c5649cea06a",
+    "js/stamp.js": "e623c939860b234c3076ec620904841f7ce9788bd9048e8384921a5e020b219b",
+    "js/view.js": "dfe2b3a78a999108d1418c17f066af4019d5f7f8ea0826372e2f28373f561c56"
+  }
+}

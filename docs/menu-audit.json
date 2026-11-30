@@ -1,0 +1,706 @@
+{
+  "verifiedByStore": false,
+  "source": "설계 가격 일부는 기존 README 진술만 확인; 원본 매장 승인표 없음. 옵션/이미지는 예시 및 공식 URL 참조로 구분.",
+  "categories": [
+    "SUPER MATCHA",
+    "SUPER BORI",
+    "REFRESHERS",
+    "SOFT SERVE",
+    "COFFEE",
+    "BAKERY"
+  ],
+  "menus": [
+    {
+      "id": "M01",
+      "category": "SUPER MATCHA",
+      "name": "슈퍼말차 라떼",
+      "nameEn": "SUPER MATCHA LATTE",
+      "price": 5800,
+      "image": "https://supermatcha.com/web/product/medium/202603/f600ea94f32f2261de578d70b282879a.jpg",
+      "tags": [
+        "BEST"
+      ],
+      "options": [
+        {
+          "name": "온도",
+          "label": "TEMPERATURE",
+          "choices": [
+            "ICE",
+            "HOT"
+          ]
+        },
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        },
+        {
+          "name": "우유",
+          "label": "MILK",
+          "choices": [
+            "기본 우유",
+            "오트 밀크"
+          ],
+          "extraPrice": {
+            "오트 밀크": 500
+          }
+        }
+      ],
+      "priceStatus": "기존 문서의 설계값 주장, 원본 재검증 필요",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "M02",
+      "category": "SUPER MATCHA",
+      "name": "슈퍼말차 브루드 티",
+      "nameEn": "SUPER MATCHA BREWED TEA",
+      "price": 5300,
+      "image": "https://supermatcha.com/web/product/medium/202603/cdb6507130bdb316d93b7b1662936704.jpg",
+      "tags": [
+        "VEGAN"
+      ],
+      "options": [
+        {
+          "name": "온도",
+          "label": "TEMPERATURE",
+          "choices": [
+            "ICE",
+            "HOT"
+          ]
+        },
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        }
+      ],
+      "priceStatus": "기존 문서의 설계값 주장, 원본 재검증 필요",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "M03",
+      "category": "SUPER MATCHA",
+      "name": "코코넛 말차 라떼",
+      "nameEn": "COCONUT MATCHA LATTE",
+      "price": 6300,
+      "image": "https://supermatcha.com/web/product/medium/202603/f5f1f2dfac0c420316a0fb2ace0dc63c.jpg",
+      "tags": [
+        "VEGAN"
+      ],
+      "options": [
+        {
+          "name": "온도",
+          "label": "TEMPERATURE",
+          "choices": [
+            "ICE",
+            "HOT"
+          ]
+        },
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        }
+      ],
+      "priceStatus": "기존 문서의 설계값 주장, 원본 재검증 필요",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "M04",
+      "category": "SUPER MATCHA",
+      "name": "말차 에스프레소 라떼",
+      "nameEn": "MATCHA ESPRESSO LATTE",
+      "price": 6300,
+      "image": "https://supermatcha.com/web/product/medium/202603/b250ce2f2c7a04dc993a6f4497d5b97c.jpg",
+      "tags": [],
+      "options": [
+        {
+          "name": "온도",
+          "label": "TEMPERATURE",
+          "choices": [
+            "ICE",
+            "HOT"
+          ]
+        },
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        },
+        {
+          "name": "우유",
+          "label": "MILK",
+          "choices": [
+            "기본 우유",
+            "오트 밀크"
+          ],
+          "extraPrice": {
+            "오트 밀크": 500
+          }
+        }
+      ],
+      "priceStatus": "기존 문서의 설계값 주장, 원본 재검증 필요",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "M05",
+      "category": "SUPER MATCHA",
+      "name": "슈퍼말차 크러쉬",
+      "nameEn": "SUPER MATCHA CRUSH",
+      "price": 6500,
+      "image": "https://supermatcha.com/web/product/medium/202603/a4b42174a3bc5f37f0dc7723ef3ecf7f.jpg",
+      "tags": [],
+      "options": [
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        },
+        {
+          "name": "우유",
+          "label": "MILK",
+          "choices": [
+            "기본 우유",
+            "오트 밀크"
+          ],
+          "extraPrice": {
+            "오트 밀크": 500
+          }
+        }
+      ],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "M06",
+      "category": "SUPER MATCHA",
+      "name": "오트 크림 말차 라떼",
+      "nameEn": "OAT CREAM MATCHA LATTE",
+      "price": 6800,
+      "image": "https://supermatcha.com/web/product/medium/202603/de36dbf5beb8e25e6f5746a437d964f0.jpg",
+      "tags": [
+        "VEGAN"
+      ],
+      "options": [
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        }
+      ],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "M07",
+      "category": "SUPER MATCHA",
+      "name": "스트로베리 말차 라떼",
+      "nameEn": "STRAWBERRY MATCHA LATTE",
+      "price": 6800,
+      "image": "https://supermatcha.com/web/product/medium/202603/8c5d05e11aa2cb5c65857821e1a45c56.jpg",
+      "tags": [
+        "NEW"
+      ],
+      "options": [
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        },
+        {
+          "name": "우유",
+          "label": "MILK",
+          "choices": [
+            "기본 우유",
+            "오트 밀크"
+          ],
+          "extraPrice": {
+            "오트 밀크": 500
+          }
+        }
+      ],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "M08",
+      "category": "SUPER MATCHA",
+      "name": "말차 소프트 라떼",
+      "nameEn": "MATCHA SOFT LATTE",
+      "price": 6800,
+      "image": "https://supermatcha.com/web/product/medium/202603/c4c3616d3b4fc31dd6e21dd3c0b46de8.jpg",
+      "tags": [
+        "BEST"
+      ],
+      "options": [
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        }
+      ],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "B01",
+      "category": "SUPER BORI",
+      "name": "슈퍼보리 라떼",
+      "nameEn": "SUPER BORI LATTE",
+      "price": 5800,
+      "image": "https://supermatcha.com/web/product/medium/202603/60d92b9396219466a942842211017fd3.jpg",
+      "tags": [
+        "BEST"
+      ],
+      "options": [
+        {
+          "name": "온도",
+          "label": "TEMPERATURE",
+          "choices": [
+            "ICE",
+            "HOT"
+          ]
+        },
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        },
+        {
+          "name": "우유",
+          "label": "MILK",
+          "choices": [
+            "기본 우유",
+            "오트 밀크"
+          ],
+          "extraPrice": {
+            "오트 밀크": 500
+          }
+        }
+      ],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "B02",
+      "category": "SUPER BORI",
+      "name": "슈퍼보리 블랙",
+      "nameEn": "SUPER BORI BLACK",
+      "price": 5300,
+      "image": "https://supermatcha.com/web/product/medium/202603/c64162b7037328471d94349aa5b47f4d.jpg",
+      "tags": [
+        "VEGAN"
+      ],
+      "options": [
+        {
+          "name": "온도",
+          "label": "TEMPERATURE",
+          "choices": [
+            "ICE",
+            "HOT"
+          ]
+        },
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        }
+      ],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "B03",
+      "category": "SUPER BORI",
+      "name": "오트 크림 보리 라떼",
+      "nameEn": "OAT CREAM BORI LATTE",
+      "price": 6300,
+      "image": "https://supermatcha.com/web/product/medium/202603/8febcc787383118061fccb7cf0959d11.jpg",
+      "tags": [
+        "VEGAN"
+      ],
+      "options": [
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        }
+      ],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "B04",
+      "category": "SUPER BORI",
+      "name": "슈퍼보리 아인슈페너",
+      "nameEn": "SUPER BORI EINSPÄNNER",
+      "price": 6300,
+      "image": "https://supermatcha.com/web/product/medium/202604/6e9fc53999a5f027e1f7d009ea0fa638.jpg",
+      "tags": [
+        "NEW"
+      ],
+      "options": [
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        }
+      ],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "B05",
+      "category": "SUPER BORI",
+      "name": "보리 소프트 라떼",
+      "nameEn": "BORI SOFT LATTE",
+      "price": 6800,
+      "image": "https://supermatcha.com/web/product/medium/202604/8e5f921f91b47571abaa7f9ca2bfe30e.jpg",
+      "tags": [],
+      "options": [
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        }
+      ],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "R01",
+      "category": "REFRESHERS",
+      "name": "퓨어 레몬 에이드",
+      "nameEn": "PURE LEMON ADE",
+      "price": 5800,
+      "image": "https://supermatcha.com/web/product/medium/202611/62e3ef617810dd1b625b5be27c27c48d.jpg",
+      "tags": [],
+      "options": [
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        }
+      ],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "R02",
+      "category": "REFRESHERS",
+      "name": "말차 레몬 에이드",
+      "nameEn": "MATCHA LEMON ADE",
+      "price": 6300,
+      "image": "https://supermatcha.com/web/product/medium/202611/fdd4dcf16fb6c8611d3f941feafbdb10.png",
+      "tags": [],
+      "options": [
+        {
+          "name": "당도",
+          "label": "SWEETNESS",
+          "choices": [
+            "0%",
+            "50%",
+            "100%"
+          ]
+        }
+      ],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "S01",
+      "category": "SOFT SERVE",
+      "name": "말차 소프트 서브",
+      "nameEn": "MATCHA SOFT SERVE",
+      "price": 4500,
+      "image": "https://supermatcha.com/web/product/medium/202603/724c7a05c23e87caa69aca99d8f43b10.jpg",
+      "tags": [],
+      "options": [],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "S02",
+      "category": "SOFT SERVE",
+      "name": "백미 소프트 서브",
+      "nameEn": "RICE SOFT SERVE",
+      "price": 4500,
+      "image": "https://supermatcha.com/web/product/medium/202603/496dd3707891e566a89a08bec5c3796c.jpg",
+      "tags": [],
+      "options": [],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "S03",
+      "category": "SOFT SERVE",
+      "name": "말차 & 백미 소프트 서브",
+      "nameEn": "MATCHA & RICE SOFT SERVE",
+      "price": 4500,
+      "image": "https://supermatcha.com/web/product/medium/202603/ac11ba46e5fe185c6324245654ab6581.jpg",
+      "tags": [
+        "BEST"
+      ],
+      "options": [],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "C01",
+      "category": "COFFEE",
+      "name": "아메리카노",
+      "nameEn": "AMERICANO",
+      "price": 4500,
+      "image": "https://supermatcha.com/web/product/medium/202611/d9dbf74a82b91d0b18d88032e0353895.png",
+      "tags": [],
+      "options": [
+        {
+          "name": "온도",
+          "label": "TEMPERATURE",
+          "choices": [
+            "ICE",
+            "HOT"
+          ]
+        }
+      ],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "C02",
+      "category": "COFFEE",
+      "name": "카페 라떼",
+      "nameEn": "CAFE LATTE",
+      "price": 5000,
+      "image": "https://supermatcha.com/web/product/medium/202603/3c0e33bd7a56849a8be5c6454c01dddc.jpg",
+      "tags": [],
+      "options": [
+        {
+          "name": "온도",
+          "label": "TEMPERATURE",
+          "choices": [
+            "ICE",
+            "HOT"
+          ]
+        },
+        {
+          "name": "우유",
+          "label": "MILK",
+          "choices": [
+            "기본 우유",
+            "오트 밀크"
+          ],
+          "extraPrice": {
+            "오트 밀크": 500
+          }
+        }
+      ],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "K01",
+      "category": "BAKERY",
+      "name": "블랙 롤케이크",
+      "nameEn": "BLACK ROLL CAKE",
+      "price": 6600,
+      "image": "https://supermatcha.com/web/product/medium/202603/b6be6989d77afaed50fcbbd37abd7426.jpg",
+      "tags": [],
+      "options": [
+        {
+          "name": "크기",
+          "label": "SIZE",
+          "choices": [
+            "조각",
+            "홀"
+          ],
+          "extraPrice": {
+            "홀": 18300
+          }
+        }
+      ],
+      "priceStatus": "기존 문서의 설계값 주장, 원본 재검증 필요",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "K02",
+      "category": "BAKERY",
+      "name": "딸기 롤케이크",
+      "nameEn": "STRAWBERRY ROLL CAKE",
+      "price": 6600,
+      "image": "https://supermatcha.com/web/product/medium/202603/a005fbc38f79dc9f386263063a639659.jpg",
+      "tags": [],
+      "options": [
+        {
+          "name": "크기",
+          "label": "SIZE",
+          "choices": [
+            "조각",
+            "홀"
+          ],
+          "extraPrice": {
+            "홀": 18300
+          }
+        }
+      ],
+      "priceStatus": "기존 문서의 설계값 주장, 원본 재검증 필요",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "K03",
+      "category": "BAKERY",
+      "name": "코코넛 말차 샌드",
+      "nameEn": "COCONUT MATCHA SAND",
+      "price": 3500,
+      "image": "https://supermatcha.com/web/product/medium/202603/3c8b86837886d0d39ce24bc73ca85b54.jpg",
+      "tags": [],
+      "options": [],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "K04",
+      "category": "BAKERY",
+      "name": "에스프레소 말차 샌드",
+      "nameEn": "ESPRESSO MATCHA SAND",
+      "price": 3500,
+      "image": "https://supermatcha.com/web/product/medium/202603/2ba13f3d0c4654b5d99183a8948fbcef.jpg",
+      "tags": [],
+      "options": [],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "K05",
+      "category": "BAKERY",
+      "name": "엑스트라 말차 샌드",
+      "nameEn": "EXTRA MATCHA SAND",
+      "price": 3500,
+      "image": "https://supermatcha.com/web/product/medium/202603/8171e3817654365364298812ce421fec.jpg",
+      "tags": [],
+      "options": [],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "K06",
+      "category": "BAKERY",
+      "name": "라이스 보리 샌드",
+      "nameEn": "RICE BORI SAND",
+      "price": 3500,
+      "image": "https://supermatcha.com/web/product/medium/202604/df547e8b858a8fb8ac2e5ffb576e9fb0.jpg",
+      "tags": [],
+      "options": [],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "K07",
+      "category": "BAKERY",
+      "name": "밤 보리 샌드",
+      "nameEn": "CHESTNUT BORI SAND",
+      "price": 3500,
+      "image": "https://supermatcha.com/web/product/medium/202604/ae081085b978e6610317067f3edfd743.jpg",
+      "tags": [],
+      "options": [],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    },
+    {
+      "id": "K08",
+      "category": "BAKERY",
+      "name": "팥 보리 샌드",
+      "nameEn": "RED BEAN BORI SAND",
+      "price": 3500,
+      "image": "https://supermatcha.com/web/product/medium/202604/8eafdea4a3d379fbc45956377dd78fed.jpg",
+      "tags": [],
+      "options": [],
+      "priceStatus": "과제용 예시",
+      "optionsStatus": "매장 미승인",
+      "imageRights": "사용 허락 미확보; URL 참조만"
+    }
+  ]
+}

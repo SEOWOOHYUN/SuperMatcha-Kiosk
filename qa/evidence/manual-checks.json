@@ -1,0 +1,37 @@
+{
+  "codeCommit": "1f6f4044088eff2d66431ad7d7850151d3b18a20",
+  "reviewedAt": "2026-11-29T03:13:36.726290+00:00",
+  "type": "static review / external verification prerequisites",
+  "cases": [
+    {
+      "id": "NEW-01",
+      "status": "Blocked",
+      "expected": "첫 사용 고객 주문 3분 이내",
+      "actual": "실제 고객 시간 측정 미실시"
+    },
+    {
+      "id": "NEW-02",
+      "status": "Blocked",
+      "expected": "매장 승인 메뉴와 일치",
+      "actual": "승인된 가격/옵션 원본 미확보"
+    },
+    {
+      "id": "NEW-04",
+      "status": "Blocked",
+      "expected": "실제 키오스크 터치 검증",
+      "actual": "장비 미확보"
+    },
+    {
+      "id": "NEW-08",
+      "status": "Blocked",
+      "expected": "사진 사용 허가 및 글꼴 라이선스 원본 검토",
+      "actual": "허가/라이선스 원본 미확보, 재배포하지 않음"
+    },
+    {
+      "id": "HISTORICAL-QA",
+      "status": "Blocked",
+      "expected": "과거 1/2차 결과와 패치 검증",
+      "actual": "원격/접근 가능한 로컬 검색에서 원본 미확보"
+    }
+  ]
+}

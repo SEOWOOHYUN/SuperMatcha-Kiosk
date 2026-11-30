@@ -1,0 +1,462 @@
+{
+  "startedAt": "2026-11-29T03:09:15.677Z",
+  "commit": "0024567a6d119ffdf38c134773e840789edfaf64",
+  "dirty": true,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "159.0.8154.6"
+  },
+  "provenance": "New QA reconstruction; not historical round1/round2",
+  "cases": [
+    {
+      "id": "ST-MENU-M01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M02",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M03",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M04",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M05",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M06",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M07",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M08",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-B01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-B02",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-B03",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-B04",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-B05",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-R01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-R02",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-S01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-S02",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-S03",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-C01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-C02",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K02",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K03",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K04",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K05",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K06",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K07",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K08",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CATEGORY-SUPER MATCHA",
+      "bug": "",
+      "expected": "선택한 카테고리 카드 수 일치",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CATEGORY-SUPER BORI",
+      "bug": "",
+      "expected": "선택한 카테고리 카드 수 일치",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CATEGORY-REFRESHERS",
+      "bug": "",
+      "expected": "선택한 카테고리 카드 수 일치",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CATEGORY-SOFT SERVE",
+      "bug": "",
+      "expected": "선택한 카테고리 카드 수 일치",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CATEGORY-COFFEE",
+      "bug": "",
+      "expected": "선택한 카테고리 카드 수 일치",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CATEGORY-BAKERY",
+      "bug": "",
+      "expected": "선택한 카테고리 카드 수 일치",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-EMPTY",
+      "bug": "",
+      "expected": "초기 장바구니 버튼 비활성",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CANCEL-OPTION",
+      "bug": "",
+      "expected": "옵션 취소 시 장바구니 불변",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CART-ADD",
+      "bug": "",
+      "expected": "M01 기본 1개 5800원",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CART-QUANTITY",
+      "bug": "",
+      "expected": "M01 기본 1개에서 10개 증가 후 상한 비활성",
+      "actual": "locator.innerText: Error: strict mode violation: locator('output') resolved to 2 elements:\n    1) <output>10</output> aka getByText('10', { exact: true })\n    2) <output>1</output> aka getByText('1', { exact: true })\n\nCall log:\n\u001b[2m  - waiting for locator('output')\u001b[22m\n\n    at Object.run (/Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:25:211)\n    at async run (/Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:57:55)\n    at async file:///Users/seowoo/supermatcha/kiosk/qa/run.mjs:14:50",
+      "status": "Fail"
+    },
+    {
+      "id": "ST-CART-REMOVE",
+      "bug": "",
+      "expected": "M01 1개 삭제 후 결제 비활성",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CART-EDIT",
+      "bug": "",
+      "expected": "M01 우유 변경 후 6300원",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CART-EDIT-CANCEL",
+      "bug": "",
+      "expected": "수정 취소 시 5800원 유지",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-HOME-CANCEL",
+      "bug": "",
+      "expected": "취소 확인 거부 시 장바구니 유지",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-HOME-CONFIRM",
+      "bug": "",
+      "expected": "취소 확인 동의 시 초기화",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CONSENT-DENY",
+      "bug": "NEW-05",
+      "expected": "동의 전 번호 입력·조회 불가",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-PHONE-INVALID",
+      "bug": "",
+      "expected": "짧은 번호 조회 오류 및 저장 없음",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REWARD-VISIBLE",
+      "bug": "BUG-003",
+      "expected": "360x640에서 현재·예정 적립 전체 노출, 추가 스크롤 불필요",
+      "actual": "locator.boundingBox: Error: strict mode violation: locator('.bottom-bar') resolved to 2 elements:\n    1) <footer class=\"bottom-bar\">…</footer> aka getByText('현재 적립금0원이번 주문 적립 예정+116원이전건너뛰기다음')\n    2) <footer class=\"bottom-bar\">…</footer> aka getByText('TOTAL 선택 금액5,800원취소담기')\n\nCall log:\n\u001b[2m  - waiting for locator('.bottom-bar')\u001b[22m\n\n    at Object.run (/Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:33:255)\n    at async run (/Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:57:55)\n    at async file:///Users/seowoo/supermatcha/kiosk/qa/run.mjs:14:50",
+      "status": "Fail"
+    },
+    {
+      "id": "ST-CONSENT-REVOKE",
+      "bug": "NEW-05",
+      "expected": "조회 후 철회 시 번호/잔액 삭제, 저장 없음",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REWARD-BACK",
+      "bug": "NEW-05",
+      "expected": "이전 이동 후 재진입 시 동의·전화번호 초기화",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-SKIP",
+      "bug": "",
+      "expected": "적립 건너뛰기 주문 시 rewards 비어 있음",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CARD",
+      "bug": "BUG-001",
+      "expected": "카드 승인 후 번호 발급 및 116원 적립",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-FAIL-RETRY",
+      "bug": "",
+      "expected": "실패 시 주문 저장 없음, 재시도 1회 발급",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-EASY-kakao",
+      "bug": "",
+      "expected": "제공사 선택 후 스캔 성공 주문번호 1 발급",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-EASY-toss",
+      "bug": "",
+      "expected": "제공사 선택 후 스캔 성공 주문번호 1 발급",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-EASY-naver",
+      "bug": "",
+      "expected": "제공사 선택 후 스캔 성공 주문번호 1 발급",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-DOUBLE-PAY",
+      "bug": "BUG-002",
+      "expected": "결제 버튼 더블탭해도 1회 발급",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-DOUBLE-TRANSITION",
+      "bug": "BUG-002",
+      "expected": "더블탭 두 번째 이벤트가 새 화면 메뉴를 열지 않음",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REPEAT-QUANTITY",
+      "bug": "BUG-002",
+      "expected": "수량 빠른 반복 입력 1→4 허용",
+      "actual": "locator.click: Error: strict mode violation: locator('[data-delta=\"1\"]') resolved to 2 elements:\n    1) <button data-index=\"0\" data-delta=\"1\" aria-label=\"수량 늘리기\" data-action=\"cart-quantity\">+</button> aka getByRole('button', { name: '수량 늘리기' })\n    2) <button data-index=\"\" data-delta=\"1\" aria-label=\"수량 늘리기\" data-action=\"option-quantity\">+</button> aka getByLabel('SUPER MATCHA LATTE').getByLabel('수량 늘리기')\n\nCall log:\n\u001b[2m  - waiting for locator('[data-delta=\"1\"]')\u001b[22m\n\n    at Object.run (/Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:42:127)\n    at async run (/Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:57:55)\n    at async file:///Users/seowoo/supermatcha/kiosk/qa/run.mjs:14:50",
+      "status": "Fail"
+    },
+    {
+      "id": "ST-REPEAT-KEYPAD",
+      "bug": "BUG-002",
+      "expected": "숫자 빠른 반복 입력 허용",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-IDLE",
+      "bug": "NEW-05",
+      "expected": "마지막 입력부터 180초(1초 검사 오차) 후 전화번호·주문 초기화",
+      "actual": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 2\n\n    at Object.run (file:///Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:44:163)\n    at async run (file:///Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:57:55)\n    at async file:///Users/seowoo/supermatcha/kiosk/qa/run.mjs:14:50",
+      "status": "Fail"
+    },
+    {
+      "id": "ST-PENDING-RESET",
+      "bug": "",
+      "expected": "결제 진행 중 home 비활성 및 181초 경과에도 완료 보장",
+      "actual": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(await p.locator('.home').isDisabled())\n\n    at Object.run (file:///Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:45:167)\n    at async run (file:///Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:57:55)\n    at async file:///Users/seowoo/supermatcha/kiosk/qa/run.mjs:14:50",
+      "status": "Fail"
+    },
+    {
+      "id": "ST-OFFLINE",
+      "bug": "BUG-004",
+      "expected": "외부 이미지·폰트 차단 상태 메뉴/옵션/가상주문 가능",
+      "actual": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(await p.locator('.image-fallback').count()>0)\n\n    at Object.run (file:///Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:46:139)\n    at async run (file:///Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:57:55)\n    at async file:///Users/seowoo/supermatcha/kiosk/qa/run.mjs:14:50",
+      "status": "Fail"
+    },
+    {
+      "id": "ST-FILE",
+      "bug": "BUG-005",
+      "expected": "index.html 직접 실행 안내 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-PRIVACY",
+      "bug": "NEW-06",
+      "expected": "결제 후 저장소에 번호/적립만, 결제 민감정보 없음",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    }
+  ],
+  "finishedAt": "2026-11-29T03:11:32.911Z",
+  "summary": {
+    "Pass": 57,
+    "Fail": 6,
+    "Blocked": 0
+  }
+}

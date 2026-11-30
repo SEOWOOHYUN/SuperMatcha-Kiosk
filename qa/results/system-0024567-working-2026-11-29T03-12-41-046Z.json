@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-11-29T03:12:41.046Z",
+  "commit": "0024567a6d119ffdf38c134773e840789edfaf64",
+  "dirty": true,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "159.0.8154.6"
+  },
+  "provenance": "New QA reconstruction; not historical round1/round2",
+  "cases": [
+    {
+      "id": "ST-OFFLINE",
+      "bug": "BUG-004",
+      "expected": "외부 이미지·폰트 차단 상태 메뉴/옵션/가상주문 가능",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    }
+  ],
+  "imageAudit": [],
+  "finishedAt": "2026-11-29T03:12:45.427Z",
+  "summary": {
+    "Pass": 1,
+    "Fail": 0,
+    "Blocked": 0
+  },
+  "filter": "ST-OFFLINE",
+  "buildSha256": "2c35762a03441f5c9e2e8219dfa74754f8ad1eaa371119994ddd372e1248a108"
+}

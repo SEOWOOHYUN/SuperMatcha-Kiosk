@@ -15,3 +15,9 @@ test('same-screen replacement restores the active option control', () => {
 test('quantity limit moves focus to the remaining enabled quantity button', () => {
   const f=fixture(true); replaceMarkup(f.container, '<button>limit</button>'); assert.equal(f.focused(),'minus');
 });
+test('navigation with no remaining matching control does not call false.focus', () => {
+  const f=fixture();
+  f.container.ownerDocument.activeElement.dataset={action:'pay',method:'card'};
+  f.container.querySelectorAll=()=>[];
+  assert.doesNotThrow(()=>replaceMarkup(f.container,'<h1>complete</h1>'));
+});

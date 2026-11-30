@@ -2,3 +2,6 @@
 .superpowers/
 test-results/
 kiosk.html
+
+node_modules/
+output/playwright/

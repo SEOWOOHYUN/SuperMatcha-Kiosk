@@ -1,0 +1,746 @@
+{
+  "startedAt": "2026-11-29T03:13:04.290Z",
+  "commit": "1f6f4044088eff2d66431ad7d7850151d3b18a20",
+  "dirty": false,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "159.0.8154.6"
+  },
+  "provenance": "New QA reconstruction; not historical round1/round2",
+  "cases": [
+    {
+      "id": "ST-MENU-M01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M02",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M03",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M04",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M05",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M06",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M07",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-M08",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-B01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-B02",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-B03",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-B04",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-B05",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-R01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-R02",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-S01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-S02",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-S03",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-C01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-C02",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K01",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K02",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K03",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K04",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K05",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K06",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K07",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-MENU-K08",
+      "bug": "NEW-02",
+      "expected": "메뉴명·가격·옵션이 실제 모달에 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CATEGORY-SUPER MATCHA",
+      "bug": "",
+      "expected": "선택한 카테고리 카드 수 일치",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CATEGORY-SUPER BORI",
+      "bug": "",
+      "expected": "선택한 카테고리 카드 수 일치",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CATEGORY-REFRESHERS",
+      "bug": "",
+      "expected": "선택한 카테고리 카드 수 일치",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CATEGORY-SOFT SERVE",
+      "bug": "",
+      "expected": "선택한 카테고리 카드 수 일치",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CATEGORY-COFFEE",
+      "bug": "",
+      "expected": "선택한 카테고리 카드 수 일치",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CATEGORY-BAKERY",
+      "bug": "",
+      "expected": "선택한 카테고리 카드 수 일치",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-EMPTY",
+      "bug": "",
+      "expected": "초기 장바구니 버튼 비활성",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CANCEL-OPTION",
+      "bug": "",
+      "expected": "옵션 취소 시 장바구니 불변",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CART-ADD",
+      "bug": "",
+      "expected": "M01 기본 1개 5800원",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CART-QUANTITY",
+      "bug": "",
+      "expected": "M01 기본 1개에서 10개 증가 후 상한 비활성",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CART-REMOVE",
+      "bug": "",
+      "expected": "M01 1개 삭제 후 결제 비활성",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CART-EDIT",
+      "bug": "",
+      "expected": "M01 우유 변경 후 6300원",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CART-EDIT-CANCEL",
+      "bug": "",
+      "expected": "수정 취소 시 5800원 유지",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-HOME-CANCEL",
+      "bug": "",
+      "expected": "취소 확인 거부 시 장바구니 유지",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-HOME-CONFIRM",
+      "bug": "",
+      "expected": "취소 확인 동의 시 초기화",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CONSENT-DENY",
+      "bug": "NEW-05",
+      "expected": "동의 전 번호 입력·조회 불가",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-PHONE-INVALID",
+      "bug": "",
+      "expected": "짧은 번호 조회 오류 및 저장 없음",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REWARD-VISIBLE",
+      "bug": "BUG-003",
+      "expected": "360x640에서 현재·예정 적립 전체 노출, 추가 스크롤 불필요",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CONSENT-REVOKE",
+      "bug": "NEW-05",
+      "expected": "조회 후 철회 시 번호/잔액 삭제, 저장 없음",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REWARD-BACK",
+      "bug": "NEW-05",
+      "expected": "이전 이동 후 재진입 시 동의·전화번호 초기화",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-SKIP",
+      "bug": "",
+      "expected": "적립 건너뛰기 주문 시 rewards 비어 있음",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-CARD",
+      "bug": "BUG-001",
+      "expected": "카드 승인 후 번호 발급 및 116원 적립",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-FAIL-RETRY",
+      "bug": "",
+      "expected": "실패 시 주문 저장 없음, 재시도 1회 발급",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-EASY-kakao",
+      "bug": "",
+      "expected": "제공사 선택 후 스캔 성공 주문번호 1 발급",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-EASY-toss",
+      "bug": "",
+      "expected": "제공사 선택 후 스캔 성공 주문번호 1 발급",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-EASY-naver",
+      "bug": "",
+      "expected": "제공사 선택 후 스캔 성공 주문번호 1 발급",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-DOUBLE-PAY",
+      "bug": "BUG-002",
+      "expected": "결제 버튼 더블탭해도 1회 발급",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-DOUBLE-TRANSITION",
+      "bug": "BUG-002",
+      "expected": "더블탭 두 번째 이벤트가 새 화면 메뉴를 열지 않음",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REPEAT-QUANTITY",
+      "bug": "BUG-002",
+      "expected": "수량 빠른 반복 입력 1→4 허용",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REPEAT-KEYPAD",
+      "bug": "BUG-002",
+      "expected": "숫자 빠른 반복 입력 허용",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-IDLE",
+      "bug": "NEW-05",
+      "expected": "마지막 입력부터 180초(1초 검사 오차) 후 전화번호·주문 초기화",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-PENDING-RESET",
+      "bug": "",
+      "expected": "결제 진행 중 home 비활성 및 181초 경과에도 완료 보장",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-OFFLINE",
+      "bug": "BUG-004",
+      "expected": "외부 이미지·폰트 차단 상태 메뉴/옵션/가상주문 가능",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-FILE",
+      "bug": "BUG-005",
+      "expected": "index.html 직접 실행 안내 표시",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-PRIVACY",
+      "bug": "NEW-06",
+      "expected": "결제 후 저장소에 번호/적립만, 결제 민감정보 없음",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    }
+  ],
+  "imageAudit": [
+    {
+      "id": "NEW-03-M01",
+      "url": "https://supermatcha.com/web/product/medium/202603/f600ea94f32f2261de578d70b282879a.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-M02",
+      "url": "https://supermatcha.com/web/product/medium/202603/cdb6507130bdb316d93b7b1662936704.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-M03",
+      "url": "https://supermatcha.com/web/product/medium/202603/f5f1f2dfac0c420316a0fb2ace0dc63c.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-M04",
+      "url": "https://supermatcha.com/web/product/medium/202603/b250ce2f2c7a04dc993a6f4497d5b97c.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-M05",
+      "url": "https://supermatcha.com/web/product/medium/202603/a4b42174a3bc5f37f0dc7723ef3ecf7f.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-M06",
+      "url": "https://supermatcha.com/web/product/medium/202603/de36dbf5beb8e25e6f5746a437d964f0.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-M07",
+      "url": "https://supermatcha.com/web/product/medium/202603/8c5d05e11aa2cb5c65857821e1a45c56.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-M08",
+      "url": "https://supermatcha.com/web/product/medium/202603/c4c3616d3b4fc31dd6e21dd3c0b46de8.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-B01",
+      "url": "https://supermatcha.com/web/product/medium/202603/60d92b9396219466a942842211017fd3.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-B02",
+      "url": "https://supermatcha.com/web/product/medium/202603/c64162b7037328471d94349aa5b47f4d.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-B03",
+      "url": "https://supermatcha.com/web/product/medium/202603/8febcc787383118061fccb7cf0959d11.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-B04",
+      "url": "https://supermatcha.com/web/product/medium/202604/6e9fc53999a5f027e1f7d009ea0fa638.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-B05",
+      "url": "https://supermatcha.com/web/product/medium/202604/8e5f921f91b47571abaa7f9ca2bfe30e.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-R01",
+      "url": "https://supermatcha.com/web/product/medium/202611/62e3ef617810dd1b625b5be27c27c48d.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-R02",
+      "url": "https://supermatcha.com/web/product/medium/202611/fdd4dcf16fb6c8611d3f941feafbdb10.png",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-S01",
+      "url": "https://supermatcha.com/web/product/medium/202603/724c7a05c23e87caa69aca99d8f43b10.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-S02",
+      "url": "https://supermatcha.com/web/product/medium/202603/496dd3707891e566a89a08bec5c3796c.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-S03",
+      "url": "https://supermatcha.com/web/product/medium/202603/ac11ba46e5fe185c6324245654ab6581.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-C01",
+      "url": "https://supermatcha.com/web/product/medium/202611/d9dbf74a82b91d0b18d88032e0353895.png",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-C02",
+      "url": "https://supermatcha.com/web/product/medium/202603/3c0e33bd7a56849a8be5c6454c01dddc.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-K01",
+      "url": "https://supermatcha.com/web/product/medium/202603/b6be6989d77afaed50fcbbd37abd7426.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-K02",
+      "url": "https://supermatcha.com/web/product/medium/202603/a005fbc38f79dc9f386263063a639659.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-K03",
+      "url": "https://supermatcha.com/web/product/medium/202603/3c8b86837886d0d39ce24bc73ca85b54.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-K04",
+      "url": "https://supermatcha.com/web/product/medium/202603/2ba13f3d0c4654b5d99183a8948fbcef.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-K05",
+      "url": "https://supermatcha.com/web/product/medium/202603/8171e3817654365364298812ce421fec.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-K06",
+      "url": "https://supermatcha.com/web/product/medium/202604/df547e8b858a8fb8ac2e5ffb576e9fb0.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-K07",
+      "url": "https://supermatcha.com/web/product/medium/202604/ae081085b978e6610317067f3edfd743.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    },
+    {
+      "id": "NEW-03-K08",
+      "url": "https://supermatcha.com/web/product/medium/202604/8eafdea4a3d379fbc45956377dd78fed.jpg",
+      "expected": "공식 이미지 로드",
+      "actual": {
+        "loaded": true,
+        "fallback": false
+      },
+      "status": "Pass"
+    }
+  ],
+  "finishedAt": "2026-11-29T03:15:25.087Z",
+  "summary": {
+    "Pass": 63,
+    "Fail": 0,
+    "Blocked": 0
+  },
+  "filter": null,
+  "buildSha256": "2c35762a03441f5c9e2e8219dfa74754f8ad1eaa371119994ddd372e1248a108"
+}

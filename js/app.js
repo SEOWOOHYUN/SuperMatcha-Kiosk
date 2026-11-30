@@ -26,6 +26,27 @@ let category = menus.categories[0];
 let orderType = '';
 let draft = null;
 let lastMenuId = '';
+let lastGeneralInput = -Infinity;
+let lastActivity = Date.now();
+// Payment processing is exempt; completion retains its own ten-second countdown.
+setInterval(() => {
+  if (payment.pending) { lastActivity = Date.now(); return; }
+  if (screen !== 'start' && screen !== 'complete' && Date.now() - lastActivity >= 180000) reset();
+}, 1000);
+for (const type of ['pointerdown', 'keydown', 'input', 'change']) {
+  document.addEventListener(type, () => { lastActivity = Date.now(); }, true);
+}
+document.addEventListener('error', event => {
+  if (event.target.matches?.('img.product-photo')) {
+    const image = event.target;
+    const replacement = document.createElement('span');
+    replacement.className = image.className + ' image-fallback';
+    replacement.textContent = image.alt + ' · 이미지 준비 중';
+    replacement.setAttribute('role', 'img');
+    replacement.setAttribute('aria-label', replacement.textContent);
+    image.replaceWith(replacement);
+  }
+}, true);
 function render() {
   if (screen === 'start') replaceMarkup(root, startView());
   if (screen === 'menu') replaceMarkup(root, menuView(menus, category, cart.getCount(), cart.getTotal()));
@@ -77,8 +98,22 @@ document.addEventListener('click', async event => {
   const button = event.target.closest('button[data-action]');
   if (!button || button.disabled || payment.pending) return;
   const { action, id, index, delta } = button.dataset;
+  const repeated = ['key', 'option-quantity', 'cart-quantity'].includes(action);
+  if ((!repeated && event.detail > 1) || event.timeStamp - lastGeneralInput < 350) return;
+  if (!repeated && Number.isFinite(event.timeStamp)) lastGeneralInput = event.timeStamp;
+  lastActivity = Date.now();
   try {
-    if (action === 'home' || action === 'finish') return reset();
+    if (action === 'home') {
+      if (cart.items.length && !window.confirm('주문을 취소하고 처음으로 돌아갈까요?')) return;
+      return reset();
+    }
+    if (action === 'finish') return reset();
+    if (action === 'edit-item' && screen === 'cart') {
+      const item = cart.items[Number(index)];
+      if (!item) return;
+      draft = {...item, selected: {...item.selected}, editIndex: Number(index)};
+      renderOptions(); dialog.showModal(); return;
+    }
     if (action === 'start') { orderType = button.dataset.type; return go('menu'); }
     if (action === 'category') { category = button.dataset.category; render(); return; }
     if (action === 'menu') {
@@ -90,7 +125,8 @@ document.addEventListener('click', async event => {
     if (action === 'option-quantity') { draft.quantity = Math.max(1, Math.min(10, draft.quantity + Number(delta))); renderOptions(); return; }
     if (action === 'close-options') return closeOptions();
     if (action === 'add') {
-      cart.add(draft.menu, draft.selected, draft.quantity);
+      if (draft.editIndex === undefined) cart.add(draft.menu, draft.selected, draft.quantity);
+      else cart.update(draft.editIndex, draft.selected, draft.quantity);
       announcer.textContent = `${draft.menu.name} ${draft.quantity}개를 담았습니다.`;
       render(); closeOptions(); return;
     }
@@ -103,7 +139,7 @@ document.addEventListener('click', async event => {
     if (action === 'lookup-rewards') {
       try { rewards.balance = stamps.lookup(readState(storage), rewards.phone, rewards.consent); rewards.error = ''; }
       catch (error) { rewards.error = error.message; }
-      render(); return;
+      render(); root.querySelector('#reward-result')?.focus(); return;
     }
     if (action === 'skip-rewards') { clearRewards(); return go('payment'); }
     if (action === 'next-payment' && rewards.consent && rewards.balance !== null) {
@@ -127,7 +163,7 @@ document.addEventListener('click', async event => {
       render();
       try {
         if (!await result) { paymentError = '결제가 완료되지 않았습니다. 다시 시도하거나 다른 수단을 선택해 주세요.'; return render(); }
-        order = orders.complete(cart.getTotal(), enrollment);
+        order = orders.complete(cart.getTotal(), enrollment, {items:cart.items, orderType, method:button.dataset.method === 'easy' ? easyProvider : 'card'});
         clearRewards();
         cart.clear();
         go('complete');

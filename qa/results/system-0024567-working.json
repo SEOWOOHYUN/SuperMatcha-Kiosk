@@ -1,0 +1,64 @@
+{
+  "startedAt": "2026-11-29T03:12:00.087Z",
+  "commit": "0024567a6d119ffdf38c134773e840789edfaf64",
+  "dirty": true,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "159.0.8154.6"
+  },
+  "provenance": "New QA reconstruction; not historical round1/round2",
+  "cases": [
+    {
+      "id": "ST-CART-QUANTITY",
+      "bug": "",
+      "expected": "M01 기본 1개에서 10개 증가 후 상한 비활성",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REWARD-VISIBLE",
+      "bug": "BUG-003",
+      "expected": "360x640에서 현재·예정 적립 전체 노출, 추가 스크롤 불필요",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-REPEAT-QUANTITY",
+      "bug": "BUG-002",
+      "expected": "수량 빠른 반복 입력 1→4 허용",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-IDLE",
+      "bug": "NEW-05",
+      "expected": "마지막 입력부터 180초(1초 검사 오차) 후 전화번호·주문 초기화",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-PENDING-RESET",
+      "bug": "",
+      "expected": "결제 진행 중 home 비활성 및 181초 경과에도 완료 보장",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-OFFLINE",
+      "bug": "BUG-004",
+      "expected": "외부 이미지·폰트 차단 상태 메뉴/옵션/가상주문 가능",
+      "actual": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#kiosk .image-fallback').first() to be visible\u001b[22m\n\n    at Object.run (/Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:50:182)\n    at async run (/Users/seowoo/supermatcha/kiosk/qa/system/cases.mjs:61:128)\n    at async file:///Users/seowoo/supermatcha/kiosk/qa/run.mjs:14:50",
+      "status": "Fail"
+    }
+  ],
+  "imageAudit": [],
+  "finishedAt": "2026-11-29T03:12:21.617Z",
+  "summary": {
+    "Pass": 5,
+    "Fail": 1,
+    "Blocked": 0
+  }
+}

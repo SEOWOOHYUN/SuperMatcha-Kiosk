@@ -1,0 +1,16 @@
+{
+  "codeCommit": "1f6f4044088eff2d66431ad7d7850151d3b18a20",
+  "artifact": "qa/artifacts/kiosk-1f6f404.html",
+  "sha256": "2c35762a03441f5c9e2e8219dfa74754f8ad1eaa371119994ddd372e1248a108",
+  "results": [
+    "qa/results/system-1f6f404-2026-11-29T03-13-04-290Z.json",
+    "qa/results/unit-1f6f404-2026-11-29T03-13-04-012Z.json"
+  ],
+  "automatic": {
+    "development": 21,
+    "unit": 64,
+    "system": 63
+  },
+  "imagesLoaded": 28,
+  "externalChecksBlocked": 5
+}

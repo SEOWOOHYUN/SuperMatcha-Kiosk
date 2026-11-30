@@ -9,12 +9,13 @@ test('standalone build starts the actual app without module loading or a server'
   const source = html.match(/<script>([\s\S]*)<\/script>/)[1];
   const nodes = {'#kiosk':{innerHTML:''}, '#options':{addEventListener(){}}, '#announcer':{}};
   const document = {querySelector: id => nodes[id], addEventListener(){}};
-  vm.runInNewContext(source, {document});
+  vm.runInNewContext(source, {document, setInterval(){}});
   assert.ok(nodes['#kiosk'].innerHTML.includes('먹고 가기'));
   assert.ok(nodes['#kiosk'].innerHTML.includes('포장하기'));
 });
 
 function launchDemo() {
+  execFileSync(process.execPath, ['build.js']);
   const source = readFileSync('kiosk.html', 'utf8').match(/<script>([\s\S]*)<\/script>/)[1];
   const listeners = {};
   const values = new Map();
@@ -24,7 +25,7 @@ function launchDemo() {
   const nodes = {'#kiosk':root,'#options':dialog,'#announcer':{},'#countdown':controls.countdown};
   let countdown;
   const document = {querySelector: id => nodes[id],addEventListener: (type,fn) => {listeners[type]=fn;}};
-  vm.runInNewContext(source, {document,localStorage:{getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value)},setTimeout:fn=>queueMicrotask(fn),setInterval:fn=>{countdown=fn;return 1;},clearInterval:()=>{countdown=null;}});
+  vm.runInNewContext(source, {document,structuredClone,localStorage:{getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value)},setTimeout:fn=>queueMicrotask(fn),setInterval:fn=>{countdown=fn;return 1;},clearInterval:()=>{countdown=null;}});
   return {root,values,controls,tick:()=>countdown?.(),
     click: (action, extra={}) => listeners.click({target:{closest:()=>({dataset:{action,...extra},disabled:false})}}),
     consent: checked=>listeners.change({target:{id:'consent',checked}})};

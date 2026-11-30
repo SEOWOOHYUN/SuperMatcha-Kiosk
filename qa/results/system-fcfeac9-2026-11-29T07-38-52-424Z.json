@@ -1,0 +1,38 @@
+{
+  "startedAt": "2026-11-29T07:38:52.424Z",
+  "commit": "fcfeac9a44905db50e6e98c11173cb574b50484f",
+  "dirty": false,
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "release": "25.5.0",
+    "arch": "arm64",
+    "browser": "159.0.8154.6"
+  },
+  "provenance": "New QA reconstruction; not historical round1/round2",
+  "cases": [
+    {
+      "id": "ST-EAT-IN",
+      "bug": "",
+      "expected": "먹고가기 선택이 장바구니·결제·완료에 유지",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    },
+    {
+      "id": "ST-EASY-FAIL-RETRY",
+      "bug": "",
+      "expected": "간편결제 실패 후 저장 없음, 스캔 재시도에서 1회 주문 발급",
+      "actual": "Assertions satisfied in Chromium",
+      "status": "Pass"
+    }
+  ],
+  "imageAudit": [],
+  "finishedAt": "2026-11-29T07:39:04.612Z",
+  "summary": {
+    "Pass": 2,
+    "Fail": 0,
+    "Blocked": 0
+  },
+  "filter": "ST-EAT-IN,ST-EASY-FAIL-RETRY",
+  "buildSha256": "2c35762a03441f5c9e2e8219dfa74754f8ad1eaa371119994ddd372e1248a108"
+}
