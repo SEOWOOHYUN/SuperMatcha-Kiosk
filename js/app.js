@@ -57,7 +57,7 @@ function render() {
   if (screen === 'cart') replaceMarkup(root, cartView(cart, orderType));
   if (screen === 'rewards') replaceMarkup(root, rewardsView(rewards, cart.getTotal()));
   if (screen === 'payment') {
-    replaceMarkup(root, paymentView(cart.getTotal() - redeemed, orderType, payment.pending, paymentError, redeemed));
+    replaceMarkup(root, paymentView(cart.getTotal() - redeemed, orderType, payment.pending, paymentError, redeemed, enrollment ? rewards.balance : null));
     root.querySelector('.home').disabled = payment.pending;
   }
   if (screen === 'easy-providers') replaceMarkup(root, providersView(cart.getTotal() - redeemed, orderType));
@@ -162,6 +162,15 @@ document.addEventListener('click', async event => {
       try { rewards.balance = stamps.lookup(readState(storage), rewards.phone, rewards.consent); rewards.error = ''; }
       catch (error) { rewards.error = error.message; }
       render(); root.querySelector('#reward-result')?.focus(); return;
+    }
+    if (action === 'payment-rewards-lookup' && screen === 'payment') return go('rewards');
+    if (action === 'toggle-payment-rewards' && screen === 'payment' && enrollment) {
+      try {
+        rewards.balance = stamps.lookup(readState(storage), enrollment.phone, enrollment.consent);
+        redeemed = redeemed ? 0 : Math.min(rewards.balance, cart.getTotal());
+        rewards.use = redeemed > 0; paymentError = '';
+      } catch (error) { redeemed = 0; rewards.use = false; paymentError = error.message; }
+      return render();
     }
     if (action === 'skip-rewards') { clearRewards(); return go('payment'); }
     if (action === 'next-payment' && rewards.consent && rewards.balance !== null) {
